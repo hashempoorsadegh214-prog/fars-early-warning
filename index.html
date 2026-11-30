@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سامانه هشدار زودهنگام | مناطق استان فارس</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Vazirmatn Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/Farsi-Digits/font-face.css" rel="stylesheet" type="text/css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: rgba(255, 255, 255, 0.96);
+            --panel-border: #cbd5e1;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --primary-red: #dc2626;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode {
+            --panel-bg: rgba(15, 23, 42, 0.94);
+            --panel-border: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn FD', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        /* هدر سراسری قرمز */
+        #top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: linear-gradient(90deg, #b91c1c, #dc2626, #ef4444);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 1500;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+
+        #top-header h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* نقشه */
+        #map {
+            position: absolute;
+            top: 52px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1;
+        }
+
+        /* دکمه تب نوار ابزار */
+        #sidebar-toggle-tab {
+            position: fixed;
+            top: 68px;
+            right: 0;
+            background: var(--primary-red);
+            color: #ffffff;
+            padding: 9px 15px;
+            border-radius: 12px 0 0 12px;
+            cursor: pointer;
+            z-index: 2000;
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: -3px 4px 14px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        #sidebar-toggle-tab:hover {
+            background: #b91c1c;
+            padding-right: 18px;
+        }
+
+        /* سایدبار کشویی */
+        #sidebar {
+            position: fixed;
+            top: 52px;
+            bottom: 0;
+            right: -420px; /* پیش‌فرض مخفی */
+            width: 390px;
+            max-width: 90vw;
+            background: var(--panel-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-left: 1px solid var(--panel-border);
+            z-index: 1800;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+        }
+
+        #sidebar.open {
+            right: 0;
+        }
+
+        /* بخش تاریخ با LED قرمز */
+        .date-control-card {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .date-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* ال ای دی قرمز چشمک زن */
+        .led-red {
+            width: 10px;
+            height: 10px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #ef4444;
+            animation: pulse-red 1.2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(0.9); opacity: 0.4; box-shadow: 0 0 2px #ef4444; }
+            50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 10px #ef4444, 0 0 16px #dc2626; }
+            100% { transform: scale(0.9); opacity: 0.4; box-shadow: 0 0 2px #ef4444; }
+        }
+
+        select {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--panel-border);
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        body.dark-mode select {
+            background: #1e293b;
+            color: #f8fafc;
+        }
+
+        /* ساختار گیج دقیق از پروژه دراک */
+        .gauge-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 12px 8px;
+        }
+
+        .gauge-wrap {
+            width: 180px;
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-conic-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                #22C55E 0%,
+                #84CC16 18%,
+                #EAB308 36%,
+                #F97316 58%,
+                #EF4444 80%,
+                #9333EA 100%
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gauge-mask-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #gauge-progress-circle {
+            fill: none;
+            stroke: #E2E8F0;
+            stroke-width: 20;
+            stroke-dasharray: 559.2;
+            stroke-dashoffset: 559.2;
+            transition: stroke-dashoffset 0.8s ease;
+        }
+
+        body.dark-mode #gauge-progress-circle {
+            stroke: #1e293b;
+        }
+
+        .gauge-center-hole {
+            width: calc(100% - 40px);
+            height: calc(100% - 40px);
+            background: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
+            padding: 6px;
+        }
+
+        body.dark-mode .gauge-center-hole {
+            background: #0f172a;
+        }
+
+        #gauge-val-display {
+            font-size: 1.3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        #risk-pill {
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 4px;
+            transition: all 0.3s;
+        }
+
+        /* نوار راهنمای خطی لژند */
+        .risk-legend-bar {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            height: 5px;
+            border-radius: 999px;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .risk-legend-bar span:nth-child(1) { background: #22C55E; }
+        .risk-legend-bar span:nth-child(2) { background: #84CC16; }
+        .risk-legend-bar span:nth-child(3) { background: #EAB308; }
+        .risk-legend-bar span:nth-child(4) { background: #F97316; }
+        .risk-legend-bar span:nth-child(5) { background: #EF4444; }
+        .risk-legend-bar span:nth-child(6) { background: #9333EA; }
+
+        .risk-legend-labels {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 2px;
+            margin-top: 4px;
+            width: 100%;
+        }
+        .risk-legend-labels span {
+            color: var(--text-sub);
+            font-size: 7.5px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* کارت مشخصات منطقه */
+        .area-info-box {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .area-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .area-type {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+
+        .stat-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+        }
+
+        body.dark-mode .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card .v {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stat-card .l {
+            font-size: 0.7rem;
+            color: var(--text-sub);
+        }
+
+        /* نمودار روند */
+        .chart-card {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .chart-wrapper {
+            position: relative;
+            height: 140px;
+            width: 100%;
+        }
+
+        /* پاپ‌آپ لیف‌لت */
+        .leaflet-popup-content-wrapper {
+            border-radius: 10px;
+            font-family: 'Vazirmatn FD', sans-serif;
+            direction: rtl;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر قرمز -->
+    <header id="top-header">
+        <h1>
+            <span>🛡️</span>
+            <span>سامانه هشدار زودهنگام</span>
+        </h1>
+        <div class="header-actions">
+            <button class="header-btn" onclick="toggleTheme()" id="themeBtn">🌙 حالت شب</button>
+        </div>
+    </header>
+
+    <!-- تب نوار ابزار (کلید باز/بسته کردن منو) -->
+    <div id="sidebar-toggle-tab" onclick="toggleSidebar()">
+        <span>نوار ابزار</span>
+        <span id="tab-arrow">◀</span>
+    </div>
+
+    <!-- نقشه Leaflet -->
+    <div id="map"></div>
+
+    <!-- منوی کشویی داشبورد -->
+    <aside id="sidebar">
+        <!-- انتخاب تاریخ به همراه چراغ LED -->
+        <div class="date-control-card">
+            <div class="date-header">
+                <span class="led-red" title="وضعیت زنده"></span>
+                <span>تاریخ پیش‌بینی:</span>
+            </div>
+            <select id="dateSelect" onchange="onDateChanged()">
+                <!-- روزها با اسکریپت اضافه می‌شوند -->
+            </select>
+        </div>
+
+        <!-- گیج استاندارد -->
+        <div class="gauge-section">
+            <div class="gauge-wrap">
+                <div class="gauge-conic-ring">
+                    <svg class="gauge-mask-svg" viewBox="0 0 200 200">
+                        <circle
+                            id="gauge-progress-circle"
+                            cx="100"
+                            cy="100"
+                            r="89"
+                        />
+                    </svg>
+                    <div class="gauge-center-hole">
+                        <div id="gauge-val-display">--</div>
+                        <div id="risk-pill" style="background-color: #64748B;">انتخاب منطقه</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لژند خطی ۶ سطحی -->
+            <div class="risk-legend-bar">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="risk-legend-labels">
+                <span>بسیار کم</span>
+                <span>کم</span>
+                <span>متوسط</span>
+                <span>زیاد</span>
+                <span>بسیار زیاد</span>
+                <span>بحرانی</span>
+            </div>
+        </div>
+
+        <!-- کارت مشخصات منطقه انتخابی -->
+        <div class="area-info-box">
+            <div class="area-title" id="areaName">منطقه‌ای انتخاب نشده است</div>
+            <div class="area-type" id="areaType">روی یک منطقه در نقشه کلیک کنید</div>
+            <div class="stat-columns">
+                <div class="stat-card">
+                    <div class="v" id="meanVal">--</div>
+                    <div class="l">میانگین شاخص</div>
+                </div>
+                <div class="stat-card">
+                    <div class="v" id="maxVal">--</div>
+                    <div class="l">بیشینه شاخص</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- روند ۱۰ روزه -->
+        <div class="chart-card">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">
+                روند پیش‌بینی ۱۰ روزه منطقه:
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+    </aside>
+
+    <!-- اسکریپت Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        const CIRCUMFERENCE = 2 * Math.PI * 89; // ۵۵۹.۲
+        const MAX_INDEX_VALUE = 60;
+        let isSidebarOpen = false;
+
+        // ۱. مقداردهی اولیه نقشه و لایه‌ها
+        const map = L.map('map', {
+            center: [29.6, 53.2], // مرکز فارس
+            zoom: 8,
+            zoomControl: false
+        });
+        L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+        // لایه گوگل هیبرید
+        const googleHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            attribution: 'Google Satellite Hybrid'
+        }).addTo(map);
+
+        // لایه حالت شب CartoDB Dark
+        const darkCarto = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: 'CartoDB Dark'
+        });
+
+        // لایه استاندارد OSM
+        const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'OpenStreetMap'
+        });
+
+        const baseMaps = {
+            "گوگل هیبرید": googleHybrid,
+            "نقشه شب (Dark)": darkCarto,
+            "نقشه شهری": osm
+        };
+        L.control.layers(baseMaps, null, { position: 'topleft' }).addTo(map);
+
+        // ۲. متغیرهای داده
+        let forecastData = {};
+        let geojsonLayer = null;
+        let selectedAreaId = null;
+        let trendChart = null;
+
+        // تبدیل به اعداد فارسی
+        function toPersianDigits(n) {
+            return String(n ?? '').replace(/[0-9]/g, c => '۰۱۲۳۴۵۶۷۸۹'[Number(c)]);
+        }
+
+        // دسته‌بندی رنگ و سطح خطر بر اساس مقادیر استاندارد بدون ذکر واژه‌های خاص
+        function getRiskConfig(val) {
+            if (val === null || val === undefined || isNaN(val)) {
+                return { label: 'نامشخص', color: '#64748B' };
+            }
+            if (val < 5.2) return { label: 'بسیار کم', color: '#22C55E' };
+            if (val < 11.2) return { label: 'کم', color: '#84CC16' };
+            if (val < 21.3) return { label: 'متوسط', color: '#EAB308' };
+            if (val < 38.0) return { label: 'زیاد', color: '#F97316' };
+            if (val < 50.0) return { label: 'بسیار زیاد', color: '#EF4444' };
+            return { label: 'بحرانی', color: '#9333EA' };
+        }
+
+        // عملکرد تب کشویی نوار ابزار
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const arrow = document.getElementById('tab-arrow');
+            isSidebarOpen = !isSidebarOpen;
+            if (isSidebarOpen) {
+                sidebar.classList.add('open');
+                arrow.innerText = '▶';
+            } else {
+                sidebar.classList.remove('open');
+                arrow.innerText = '◀';
+            }
+        }
+
+        function openSidebar() {
+            if (!isSidebarOpen) toggleSidebar();
+        }
+
+        // تنظیم نمودار Chart.js
+        function initChart() {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'شاخص',
+                        data: [],
+                        borderColor: '#dc2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.15)',
+                        borderWidth: 2,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // به‌روزرسانی گیج
+        function updateGauge(value) {
+            const maskCircle = document.getElementById('gauge-progress-circle');
+            const valDisplay = document.getElementById('gauge-val-display');
+            const pill = document.getElementById('risk-pill');
+
+            if (value === null || isNaN(value)) {
+                maskCircle.style.strokeDashoffset = CIRCUMFERENCE;
+                valDisplay.innerText = '--';
+                pill.innerText = 'بدون داده';
+                pill.style.backgroundColor = '#64748B';
+                return;
+            }
+
+            const ratio = Math.max(0, Math.min(1, Number(value) / MAX_INDEX_VALUE));
+            maskCircle.style.strokeDashoffset = -(CIRCUMFERENCE * ratio);
+
+            valDisplay.innerText = toPersianDigits(Number(value).toFixed(1));
+            const cfg = getRiskConfig(value);
+            pill.innerText = cfg.label;
+            pill.style.backgroundColor = cfg.color;
+        }
+
+        // پر کردن تقویم با تاریخ شمسی
+        function populateDateOptions() {
+            const select = document.getElementById('dateSelect');
+            select.innerHTML = '';
+
+            const firstKey = Object.keys(forecastData)[0];
+            const dates = forecastData[firstKey] ? forecastData[firstKey].map(d => d.date) : [];
+
+            dates.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d;
+
+                // تبدیل تاریخ میلادی به شمسی خوانا
+                const [y, m, day] = d.split('-').map(Number);
+                const dt = new Date(Date.UTC(y, m - 1, day, 12));
+                const shamsi = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+                    month: 'long',
+                    day: 'numeric'
+                }).format(dt);
+
+                opt.innerText = `${shamsi} (${toPersianDigits(d)})`;
+                select.appendChild(opt);
+            });
+        }
+
+        // تغییر تاریخ در سلکتور
+        function onDateChanged() {
+            const curDate = document.getElementById('dateSelect').value;
+            if (geojsonLayer) {
+                geojsonLayer.eachLayer(layer => {
+                    const areaId = layer.feature.properties.id;
+                    const val = getAreaValue(areaId, curDate);
+                    layer.setStyle({
+                        fillColor: getRiskConfig(val).color
+                    });
+                });
+            }
+            updateSelectedAreaDetails();
+        }
+
+        function getAreaValue(areaId, dateStr) {
+            if (!forecastData[areaId]) return null;
+            const entry = forecastData[areaId].find(d => d.date === dateStr);
+            return entry ? Number(entry.mean_fwi) : null;
+        }
+
+        function selectArea(props) {
+            selectedAreaId = props.id;
+            document.getElementById('areaName').innerText = props.name;
+            document.getElementById('areaType').innerText = `دسته‌بندی: ${props.type}`;
+            openSidebar();
+            updateSelectedAreaDetails();
+        }
+
+        function updateSelectedAreaDetails() {
+            if (!selectedAreaId) return;
+            const curDate = document.getElementById('dateSelect').value;
+            const areaSeries = forecastData[selectedAreaId] || [];
+            const dayData = areaSeries.find(d => d.date === curDate);
+
+            if (dayData && dayData.mean_fwi !== null) {
+                const meanVal = Number(dayData.mean_fwi);
+                const maxVal = Number(dayData.max_fwi || dayData.mean_fwi);
+
+                document.getElementById('meanVal').innerText = toPersianDigits(meanVal.toFixed(1));
+                document.getElementById('maxVal').innerText = toPersianDigits(maxVal.toFixed(1));
+                updateGauge(meanVal);
+            } else {
+                document.getElementById('meanVal').innerText = '--';
+                document.getElementById('maxVal').innerText = '--';
+                updateGauge(null);
+            }
+
+            // به‌روزرسانی چارت ۱۰ روزه
+            trendChart.data.labels = areaSeries.map(d => toPersianDigits(d.date.slice(5)));
+            trendChart.data.datasets[0].data = areaSeries.map(d => d.mean_fwi);
+            trendChart.update();
+        }
+
+        // بارگذاری نقشه و داده‌ها
+        async function loadData() {
+            try {
+                const res = await fetch('data/fars_fwi_forecast.json').catch(() => null);
+                if (res && res.ok) {
+                    forecastData = await res.json();
+                } else {
+                    generateMockData();
+                }
+
+                populateDateOptions();
+                await loadFarsGeoJson();
+            } catch (err) {
+                console.error("خطا در بارگذاری داده:", err);
+            }
+        }
+
+        async function loadFarsGeoJson() {
+            const res = await fetch('fars_doe_areas.geojson').catch(() => null);
+            let geoData;
+            if (res && res.ok) {
+                geoData = await res.json();
+            } else {
+                geoData = getFarsAreasMockGeojson();
+            }
+
+            const currentDate = document.getElementById('dateSelect').value;
+
+            geojsonLayer = L.geoJSON(geoData, {
+                style: function(feature) {
+                    const areaId = feature.properties.id;
+                    const val = getAreaValue(areaId, currentDate);
+                    return {
+                        fillColor: getRiskConfig(val).color,
+                        weight: 2,
+                        opacity: 0.9,
+                        color: '#ffffff',
+                        dashArray: '3',
+                        fillOpacity: 0.65
+                    };
+                },
+                onEachFeature: function(feature, layer) {
+                    layer.on({
+                        mouseover: (e) => {
+                            e.target.setStyle({ weight: 3.5, color: '#fbbf24', fillOpacity: 0.85 });
+                        },
+                        mouseout: (e) => {
+                            geojsonLayer.resetStyle(e.target);
+                        },
+                        click: (e) => {
+                            map.fitBounds(e.target.getBounds(), { padding: [40, 40] });
+                            selectArea(feature.properties);
+                        }
+                    });
+
+                    layer.bindTooltip(`<b>${feature.properties.name}</b><br>${feature.properties.type}`, { sticky: true });
+                }
+            }).addTo(map);
+
+            map.fitBounds(geojsonLayer.getBounds());
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.getElementById('themeBtn');
+            if (document.body.classList.contains('dark-mode')) {
+                btn.innerText = '☀️ حالت روز';
+                if (map.hasLayer(googleHybrid)) {
+                    map.removeLayer(googleHybrid);
+                    darkCarto.addTo(map);
+                }
+            } else {
+                btn.innerText = '🌙 حالت شب';
+                if (map.hasLayer(darkCarto)) {
+                    map.removeLayer(darkCarto);
+                    googleHybrid.addTo(map);
+                }
+            }
+        }
+
+        // دیتای نمونه مناطق شاخص فارس
+        function getFarsAreasMockGeojson() {
+            return {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "properties": { "id": "bakhtegan", "name": "پارک ملی و پناهگاه بختگان", "type": "پارک ملی" },
+                        "geometry": { "type": "Polygon", "coordinates": [[[53.3, 29.3], [54.0, 29.4], [53.8, 29.8], [53.2, 29.6], [53.3, 29.3]]] }
+                    },
+                    {
+                        "type": "Feature",
+                        "properties": { "id": "arjan_parishan", "name": "منطقه حفاظت‌شده ارژن و پریشان", "type": "منطقه حفاظت‌شده" },
+                        "geometry": { "type": "Polygon", "coordinates": [[[51.7, 29.5], [52.1, 29.6], [52.0, 29.8], [51.6, 29.7], [51.7, 29.5]]] }
+                    },
+                    {
+                        "type": "Feature",
+                        "properties": { "id": "male_gale", "name": "منطقه حفاظت‌شده مله‌گاله", "type": "منطقه حفاظت‌شده" },
+                        "geometry": { "type": "Polygon", "coordinates": [[[52.1, 29.3], [52.4, 29.4], [52.3, 29.6], [52.0, 29.5], [52.1, 29.3]]] }
+                    },
+                    {
+                        "type": "Feature",
+                        "properties": { "id": "derak", "name": "منطقه شکارممنوع کوهستان دراک", "type": "شکار ممنوع" },
+                        "geometry": { "type": "Polygon", "coordinates": [[[52.35, 29.65], [52.46, 29.63], [52.45, 29.72], [52.36, 29.70], [52.35, 29.65]]] }
+                    },
+                    {
+                        "type": "Feature",
+                        "properties": { "id": "bahram_goor", "name": "منطقه حفاظت‌شده بهرام‌گور", "type": "پناهگاه حیات وحش" },
+                        "geometry": { "type": "Polygon", "coordinates": [[[54.6, 28.9], [55.2, 29.1], [55.0, 29.5], [54.4, 29.3], [54.6, 28.9]]] }
+                    }
+                ]
+            };
+        }
+
+        function generateMockData() {
+            const areas = ["bakhtegan", "arjan_parishan", "male_gale", "derak", "bahram_goor"];
+            const dates = [];
+            const today = new Date();
+            for (let i = 0; i < 10; i++) {
+                const d = new Date(today);
+                d.setDate(today.getDate() + i);
+                dates.push(d.toISOString().split('T')[0]);
+            }
+            areas.forEach(a => {
+                forecastData[a] = dates.map((dt, idx) => ({
+                    date: dt,
+                    mean_fwi: Math.max(1, (Math.sin(idx + (a.length % 3)) * 14 + 18 + Math.random() * 5)).toFixed(1),
+                    max_fwi: Math.max(5, (Math.sin(idx + (a.length % 3)) * 15 + 23 + Math.random() * 7)).toFixed(1)
+                }));
+            });
