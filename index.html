@@ -2,459 +2,512 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#991b1b">
-    <title>سامانه هشدار زودهنگام احتمال وقوع حریق در مناطق تحت مدیریت حفاظت محیط زیست استان فارس</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Leaflet CSS & JS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه هشدار زودهنگام احتمال وقوع حریق در مناطق تحت مدیریت حفاظت محیط‌زیست استان فارس</title>
+    
+    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Vazirmatn Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
     <style>
-        * { box-sizing: border-box; }
-        html, body {
-            width: 100%;
-            height: 100%;
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        body, html {
             margin: 0;
             padding: 0;
-            overflow: hidden;
-            font-family: 'Vazirmatn', sans-serif;
-            background-color: #0b1120;
-        }
-
-        #map {
-            width: 100%;
             height: 100%;
-            z-index: 1;
+            width: 100%;
+            overflow: hidden;
+            background-color: #111;
         }
 
-        /* چراغ سبز چشمک‌زن */
-        @keyframes pulse-green {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.8);
-            }
-            50% {
-                transform: scale(1.2);
-                box-shadow: 0 0 10px 4px rgba(34, 197, 94, 0.95);
-            }
-        }
-        .blinking-led-green {
-            animation: pulse-green 1.1s infinite ease-in-out;
-        }
-
-        /* پنل کشویی نوار ابزار */
-        .drawer-panel {
-            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 1000;
-        }
-        .drawer-closed {
-            transform: translateX(100%);
-        }
-        .drawer-open {
-            transform: translateX(0);
-        }
-
-        /* استایل پنل شیشه‌ای تاریک */
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        /* ================== ساختار دقیق گیج دراک ================== */
-        .gauge-ring-outer {
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            position: relative;
-            background: conic-gradient(
-                #22C55E 0%,
-                #84CC16 18%,
-                #EAB308 36%,
-                #F97316 58%,
-                #EF4444 80%,
-                #9333EA 100%
-            );
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .gauge-svg-mask {
+        /* هدر سراسری قرمز */
+        #header {
             position: absolute;
             top: 0;
             left: 0;
+            right: 0;
+            height: 55px;
+            background-color: #b71c1c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 1000;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .header-title {
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .date-control {
+            background: rgba(0,0,0,0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .date-control input[type="date"] {
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* LED سبز چشمک‌زن */
+        .led-green {
+            width: 10px;
+            height: 10px;
+            background-color: #00e676;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #00e676;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* نقشه */
+        #map {
+            position: absolute;
+            top: 55px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1;
+        }
+
+        /* دکمه نوار ابزار */
+        #toolbar-toggle {
+            position: absolute;
+            top: 70px;
+            right: 15px;
+            z-index: 1001;
+            background: #b71c1c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #toolbar-toggle:hover {
+            background: #c62828;
+        }
+
+        /* منوی کشویی و مخفی سمت راست */
+        #sidebar {
+            position: absolute;
+            top: 55px;
+            right: -320px;
+            width: 300px;
+            bottom: 0;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1002;
+            transition: right 0.3s ease;
+            color: white;
+            padding: 15px;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.4);
+            border-left: 1px solid rgba(255,255,255,0.1);
+            overflow-y: auto;
+        }
+        #sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .sidebar-header h3 {
+            margin: 0;
+            font-size: 15px;
+            color: #ff5252;
+        }
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .layer-control-group {
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+        .layer-control-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+        }
+        .layer-control-group label:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* پنل شناور گیج (پایین سمت چپ) */
+        #gauge-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 290px;
+            background: rgba(20, 20, 20, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            padding: 15px;
+            z-index: 1000;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .gauge-header-text {
+            font-size: 11px;
+            color: #aaa;
+            margin-bottom: 2px;
+        }
+        .gauge-area-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #ff5252;
+            margin-bottom: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* گیج دایره‌ای استاندارد */
+        .gauge-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto;
+        }
+        .gauge-circle {
             width: 100%;
             height: 100%;
-            transform: rotate(-90deg);
-        }
-
-        #gauge-progress-circle {
-            stroke-dasharray: 452.39;
-            stroke-dashoffset: 452.39;
-            transition: stroke-dashoffset 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .gauge-center-hole {
-            width: calc(100% - 40px);
-            height: calc(100% - 40px);
             border-radius: 50%;
-            background: #0f172a;
-            position: relative;
-            z-index: 2;
+            background: conic-gradient(
+                #00e676 0deg 60deg, 
+                #10b981 60deg 120deg, 
+                #facc15 120deg 180deg, 
+                #fb923c 180deg 240deg, 
+                #f87171 240deg 300deg, 
+                #9333ea 300deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        .gauge-inner {
+            width: 112px;
+            height: 112px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+        }
+        .gauge-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .gauge-label {
+            font-size: 10px;
+            color: #aaa;
         }
 
-        .risk-legend-bar {
+        /* راهنمای رنگی زیر گیج */
+        .gauge-legend-bar {
             height: 6px;
-            border-radius: 9999px;
-            background: linear-gradient(to right, #22C55E, #84CC16, #EAB308, #F97316, #EF4444, #9333EA);
+            border-radius: 3px;
+            background: linear-gradient(to right, #00e676, #10b981, #facc15, #fb923c, #f87171, #9333ea);
+            margin-top: 12px;
+        }
+        .gauge-legend-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #888;
+            margin-top: 4px;
+        }
+        .gauge-footer-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 6px;
         }
     </style>
 </head>
-<body class="relative flex flex-col h-screen select-none">
+<body>
 
-    <!-- هدر قرمز سراسری با عنوان درخواستی -->
-    <header class="relative z-20 flex items-center justify-between px-3 sm:px-5 py-2.5 bg-gradient-to-r from-red-800 via-red-700 to-red-900 text-white shadow-xl border-b border-red-600/40">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center border border-white/20 shadow-inner shrink-0">
-                <i class="fa-solid fa-shield-halved text-white text-lg"></i>
-            </div>
-            <div>
-                <h1 class="text-xs sm:text-base md:text-lg font-extrabold tracking-tight leading-tight">
-                    سامانه هشدار زودهنگام احتمال وقوع حریق در مناطق تحت مدیریت حفاظت محیط زیست استان فارس
-                </h1>
+    <!-- هدر سراسری -->
+    <div id="header">
+        <div class="header-title">سامانه هشدار زودهنگام احتمال وقوع حریق در مناطق تحت مدیریت حفاظت محیط‌زیست استان فارس</div>
+        <div class="header-controls">
+            <div class="date-control">
+                <span class="led-green"></span>
+                <span>تاریخ پیش‌بینی:</span>
+                <input type="date" id="forecast-date-input">
             </div>
         </div>
+    </div>
 
-        <!-- نشانگر تاریخ پیش‌بینی همراه با LED سبز چشمک‌زن -->
-        <div class="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-xl border border-white/10 shadow-inner shrink-0 mr-2">
-            <span class="w-3 h-3 rounded-full bg-emerald-500 blinking-led-green inline-block"></span>
-            <span class="text-[11px] sm:text-xs text-slate-200 font-medium">تاریخ پیش‌بینی:</span>
-            <select id="forecast-date-select" class="bg-transparent text-white text-[11px] sm:text-xs font-bold focus:outline-none cursor-pointer">
-                <!-- تاریخ‌ها با اسکریپت پر می‌شوند -->
-            </select>
-        </div>
-    </header>
-
-    <!-- نقشه -->
-    <div id="map" class="flex-1 relative"></div>
-
-    <!-- دکمه شناور باز کردن منوی کشویی نوار ابزار -->
-    <button id="toggle-drawer-btn" class="fixed top-16 right-0 z-[1001] bg-red-700 hover:bg-red-800 text-white px-3.5 py-2 rounded-l-xl shadow-2xl flex items-center gap-2 border-y border-l border-red-400/40 text-xs font-semibold cursor-pointer transition-all">
-        <i class="fa-solid fa-bars text-sm"></i>
+    <!-- دکمه نوار ابزار -->
+    <button id="toolbar-toggle" onclick="toggleSidebar()">
         <span>نوار ابزار</span>
     </button>
 
-    <!-- پنل کشویی (Drawer) - لایه‌های نقشه پایه حذف شد و فقط تنظیمات لایه‌های محیط زیستی باقی ماند -->
-    <div id="drawer" class="drawer-panel drawer-closed fixed top-0 right-0 h-full w-80 sm:w-88 glass-panel text-white shadow-2xl flex flex-col pt-16 pb-4 px-4 overflow-y-auto">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-700">
-            <span class="font-bold text-sm text-red-400 flex items-center gap-2">
-                <i class="fa-solid fa-sliders"></i> لایه‌های اطلاعاتی
-            </span>
-            <button id="close-drawer-btn" class="text-slate-400 hover:text-white text-lg cursor-pointer p-1">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+    <!-- منوی کشویی سمت راست -->
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h3>لایه های نقشه</h3>
+            <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
         </div>
-
-        <!-- مدیریت نمایش لایه‌ها -->
-        <div class="mt-4 space-y-2.5">
-            <span class="text-xs text-slate-300 font-medium block mb-1">کنترل نمایش لایه‌ها:</span>
-            
-            <label class="flex items-center justify-between bg-slate-800/70 p-3 rounded-xl border border-slate-700/60 text-xs cursor-pointer hover:bg-slate-800 transition">
-                <span class="flex items-center gap-2.5">
-                    <span class="w-3.5 h-1.5 rounded-full bg-red-600 inline-block"></span>
-                    مرز استان فارس (قرمز پیوسته)
-                </span>
-                <input type="checkbox" id="layer-fars" checked class="accent-red-600 w-4 h-4 cursor-pointer">
-            </label>
-
-            <label class="flex items-center justify-between bg-slate-800/70 p-3 rounded-xl border border-slate-700/60 text-xs cursor-pointer hover:bg-slate-800 transition">
-                <span class="flex items-center gap-2.5">
-                    <span class="w-3.5 h-3.5 rounded-lg bg-emerald-500 inline-block"></span>
-                    مناطق تحت مدیریت
-                </span>
-                <input type="checkbox" id="layer-protected" checked class="accent-red-600 w-4 h-4 cursor-pointer">
-            </label>
-
-            <label class="flex items-center justify-between bg-slate-800/70 p-3 rounded-xl border border-slate-700/60 text-xs cursor-pointer hover:bg-slate-800 transition">
-                <span class="flex items-center gap-2.5">
-                    <span class="w-3.5 h-3.5 rounded-lg bg-amber-500 inline-block"></span>
-                    مناطق شکارممنوع
-                </span>
-                <input type="checkbox" id="layer-hunting" checked class="accent-red-600 w-4 h-4 cursor-pointer">
+        <div class="layer-control-group">
+            <label>
+                <input type="checkbox" id="layer-protected" checked onchange="toggleLayer('protected')">
+                <span>مناطق تحت مدیریت</span>
             </label>
         </div>
-
-        <!-- راهنمای مقیاس طبقات خطر -->
-        <div class="mt-6 bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 text-xs">
-            <span class="font-bold text-slate-200 block mb-2 text-xs">کلاس‌بندی سطح خطر:</span>
-            <div class="space-y-1.5 text-[11px]">
-                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span> بسیار کم</span><span class="text-slate-400">۰ تا ۵.۲</span></div>
-                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#84CC16]"></span> کم</span><span class="text-slate-400">۵.۲ تا ۱۱.۲</span></div>
-                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#EAB308]"></span> متوسط</span><span class="text-slate-400">۱۱.۲ تا ۲۱.۳</span></div>
-                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F97316]"></span> زیاد</span><span class="text-slate-400">۲۱.۳ تا ۳۸.۰</span></div>
-                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></span> بسیار زیاد</span><span class="text-slate-400">۳۸.۰ تا ۵۰.۰</span></div>
-                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#9333EA]"></span> بحرانی / فاجعه‌بار</span><span class="text-slate-400">> ۵۰</span></div>
-            </div>
+        <div class="layer-control-group">
+            <label>
+                <input type="checkbox" id="layer-hunting" checked onchange="toggleLayer('hunting')">
+                <span>مناطق شکارممنوع</span>
+            </label>
         </div>
     </div>
 
-    <!-- کارت نمایش گیج دراک همراه با اسم منطقه انتخاب شده در بالای گیج -->
-    <div id="status-card" class="fixed bottom-4 left-4 z-[999] glass-panel w-80 rounded-2xl p-4 text-white shadow-2xl border border-slate-700">
-        <!-- نام منطقه انتخاب شده در بالای گیج -->
-        <div class="pb-2 mb-2 border-b border-slate-700/80 flex items-center justify-between">
-            <div>
-                <span class="text-[10px] text-slate-400 font-light block">منطقه انتخاب شده:</span>
-                <h3 id="selected-area-title" class="font-black text-sm text-amber-300 truncate max-w-[190px]">
-                    کل استان فارس (میانگین)
-                </h3>
-            </div>
-            <span id="risk-class-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-500/20 text-green-300 border border-green-500/40">
-                بسیار کم
-            </span>
-        </div>
+    <!-- نقشه Leaflet -->
+    <div id="map"></div>
 
-        <!-- گیج اصلی دراک (Ring Gauge) -->
-        <div class="flex flex-col items-center justify-center py-1">
-            <div class="gauge-ring-outer">
-                <svg class="gauge-svg-mask" viewBox="0 0 170 170">
-                    <circle id="gauge-progress-circle" cx="85" cy="85" r="72" fill="none" stroke="#0f172a" stroke-width="22" stroke-linecap="butt" />
-                </svg>
-                <div class="gauge-center-hole">
-                    <span id="gauge-val-display" class="text-3xl font-black text-white tracking-tight">۷.۴</span>
-                    <span class="text-[11px] font-medium text-slate-300 mt-0.5">میانگین شاخص</span>
-                </div>
-            </div>
-
-            <!-- نوار تفکیک کلاس خطر زیر گیج -->
-            <div class="w-full mt-3 px-1">
-                <div class="risk-legend-bar mb-1.5"></div>
-                <div class="flex justify-between text-[10px] text-slate-400">
-                    <span>کم</span>
-                    <span>متوسط</span>
-                    <span>زیاد</span>
-                    <span>بحرانی</span>
+    <!-- پنل گیج (پایین سمت چپ) -->
+    <div id="gauge-panel">
+        <div class="gauge-header-text">منطقه انتخاب شده:</div>
+        <div class="gauge-area-name" id="selected-area-name">لطفاً یک منطقه روی نقشه انتخاب کنید</div>
+        
+        <div class="gauge-container">
+            <div class="gauge-circle">
+                <div class="gauge-inner">
+                    <div class="gauge-value" id="gauge-val-text">--</div>
+                    <div class="gauge-label">میانگین شاخص</div>
                 </div>
             </div>
         </div>
 
-        <!-- مشخصات تکمیلی منطقه انتخاب شده -->
-        <div class="w-full flex justify-between items-center text-[10px] text-slate-400 px-1 mt-2 pt-2 border-t border-slate-800">
-            <span>نوع پهنه: <strong id="area-type-display" class="text-slate-200">عمومی</strong></span>
-            <span>کد منطقه: <strong id="area-code-display" class="text-slate-200">-</strong></span>
+        <div class="gauge-legend-bar"></div>
+        <div class="gauge-legend-labels">
+            <span>کم</span>
+            <span>متوسط</span>
+            <span>زیاد</span>
+            <span>بحرانی</span>
+        </div>
+
+        <div class="gauge-footer-info">
+            <span id="selected-area-type">نوع پهنه: --</span>
+            <span id="selected-area-id">کد پهنه: --</span>
         </div>
     </div>
 
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // ۱. نقشه پایه: پیش‌فرض Google Hybrid (بدون دکمه‌های سوئیچ در نوار ابزار)
-        const map = L.map('map', {
-            zoomControl: false,
-            center: [29.1044, 53.0450],
-            zoom: 7,
-            minZoom: 6,
-            maxZoom: 18
-        });
+        // راه‌اندازی نقشه با پس‌زمینه Google Hybrid
+        const map = L.map('map', { zoomControl: false }).setView([29.5916, 52.5837], 8);
+        L.control.zoom({ position: 'topleft' }).addTo(map);
 
-        L.control.zoom({ position: 'bottomright' }).addTo(map);
-
-        L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
             maxZoom: 20,
-            attribution: 'Google Hybrid'
+            subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+            attribution: '&copy; Google Maps'
         }).addTo(map);
 
-        // ۲. ساخت تاریخ‌های پیش‌بینی
-        const dateSelect = document.getElementById('forecast-date-select');
-        const today = new Date();
-        for (let i = 0; i < 7; i++) {
-            const d = new Date();
-            d.setDate(today.getDate() + i);
-            const dateStr = d.toISOString().split('T')[0];
-            const opt = document.createElement('option');
-            opt.value = dateStr;
-            opt.className = "bg-slate-900 text-white";
-            opt.innerText = (i === 0 ? "امروز (" + dateStr + ")" : dateStr);
-            dateSelect.appendChild(opt);
+        let farsBoundaryLayer = null;
+        let protectedLayer = null;
+        let huntingLayer = null;
+
+        let forecastData = null;
+        let selectedDateStr = '';
+
+        // تنظیم تاریخ پیش‌فرض امروز
+        const todayStr = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('forecast-date-input');
+        dateInput.value = todayStr;
+        selectedDateStr = todayStr;
+
+        dateInput.addEventListener('change', (e) => {
+            selectedDateStr = e.target.value;
+            updateGaugeForCurrentSelection();
+        });
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
         }
 
-        // ۳. موتور محاسباتی گیج دراک
-        const circumference = 2 * Math.PI * 72; // ~452.39
-        function setDerakGauge(value) {
-            const val = Math.max(0, Math.min(value, 60));
-            // محاسبه درصد پیشروی حلقه (تا حداکثر شاخص ۶۰)
-            const percent = val / 60;
-            const offset = circumference * (1 - percent);
-            
-            const circle = document.getElementById('gauge-progress-circle');
-            if (circle) circle.style.strokeDashoffset = offset;
-            
-            document.getElementById('gauge-val-display').innerText = val.toFixed(1);
-
-            const badge = document.getElementById('risk-class-badge');
-            if (val < 5.2) {
-                badge.innerText = "بسیار کم";
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-500/20 text-green-300 border border-green-500/40";
-            } else if (val < 11.2) {
-                badge.innerText = "کم";
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-500/20 text-lime-300 border border-lime-500/40";
-            } else if (val < 21.3) {
-                badge.innerText = "متوسط";
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/40";
-            } else if (val < 38.0) {
-                badge.innerText = "زیاد";
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-500/20 text-orange-300 border border-orange-500/40";
-            } else if (val <= 50.0) {
-                badge.innerText = "بسیار زیاد";
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/40";
-            } else {
-                badge.innerText = "بحرانی";
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40";
+        function toggleLayer(type) {
+            if (type === 'protected' && protectedLayer) {
+                if (document.getElementById('layer-protected').checked) {
+                    map.addLayer(protectedLayer);
+                } else {
+                    map.removeLayer(protectedLayer);
+                }
+            }
+            if (type === 'hunting' && huntingLayer) {
+                if (document.getElementById('layer-hunting').checked) {
+                    map.addLayer(huntingLayer);
+                } else {
+                    map.removeLayer(huntingLayer);
+                }
             }
         }
 
-        // مقدار اولیه گیج
-        setDerakGauge(7.4);
+        let currentSelectedFeatureName = null;
+        let currentSelectedFeatureType = null;
+        let currentSelectedFeatureId = null;
 
-        // ۴. تابع استخراج نام هر منطقه از فایل GeoJSON
-        function extractAreaName(props) {
-            return props.Name || props.NAME || props.F_NAME || props.name || props.title || 'منطقه حفاظت‌شده';
+        function updateGaugeForCurrentSelection() {
+            if (!currentSelectedFeatureName) return;
+
+            let fwiVal = 12.5; // مقدار پیش‌فرض
+            if (forecastData && forecastData.areas && forecastData.areas[currentSelectedFeatureName]) {
+                const areaInfo = forecastData.areas[currentSelectedFeatureName];
+                if (areaInfo.forecast && areaInfo.forecast[selectedDateStr]) {
+                    fwiVal = areaInfo.forecast[selectedDateStr].mean_fwi;
+                }
+            }
+
+            document.getElementById('gauge-val-text').innerText = fwiVal;
         }
 
-        // ۵. بارگذاری مرز استان فارس با خط قرمز، پررنگ و کاملاً پیوسته (بدون خط‌چین)
-        let layerFarsObj = null;
+        // بارگذاری مرز استان فارس (قرمز پیوسته)
         fetch('fars.json')
             .then(res => res.json())
             .then(data => {
-                layerFarsObj = L.geoJSON(data, {
+                farsBoundaryLayer = L.geoJSON(data, {
                     style: {
-                        color: '#dc2626',      // رنگ قرمز پررنگ
-                        weight: 3.5,            // ضخیم و مشخص
-                        opacity: 1,            // وضوح کامل
-                        fillColor: '#ef4444',
-                        fillOpacity: 0.02,     // شفافیت زمینه
-                        smoothFactor: 1.0
+                        color: '#ff1744',
+                        weight: 3,
+                        fillOpacity: 0,
+                        dashArray: null
                     }
                 }).addTo(map);
-                map.fitBounds(layerFarsObj.getBounds());
-            })
-            .catch(err => console.error('خطا در خواندن fars.json:', err));
+            }).catch(err => console.log('Fars boundary load error:', err));
 
-        // ۶. بارگذاری مناطق تحت مدیریت
-        let layerProtectedObj = null;
+        // بارگذاری مناطق تحت مدیریت
         fetch('protected_areas.json')
             .then(res => res.json())
             .then(data => {
-                layerProtectedObj = L.geoJSON(data, {
+                protectedLayer = L.geoJSON(data, {
                     style: {
-                        color: '#059669',
+                        color: '#00e676',
                         weight: 2,
-                        fillColor: '#10b981',
-                        fillOpacity: 0.4
+                        fillColor: '#00e676',
+                        fillOpacity: 0.35
                     },
                     onEachFeature: (feature, layer) => {
-                        const areaName = extractAreaName(feature.properties);
-                        layer.bindTooltip(areaName, { sticky: true, className: 'glass-panel text-white text-xs px-2 py-1 rounded shadow' });
-                        
+                        const name = feature.properties.Name || feature.properties.NAME || feature.properties.name || 'منطقه تحت مدیریت';
                         layer.on('click', () => {
-                            // درج مستقیم نام واقعی منطقه بالای گیج
-                            document.getElementById('selected-area-title').innerText = areaName;
-                            document.getElementById('area-type-display').innerText = "تحت مدیریت";
-                            document.getElementById('area-code-display').innerText = feature.properties.id || feature.properties.OBJECTID || "PA";
-                            
-                            // محاسبه شاخص و بروزرسانی گیج دراک
-                            const simulatedVal = Math.random() * 26 + 4;
-                            setDerakGauge(simulatedVal);
+                            currentSelectedFeatureName = name;
+                            currentSelectedFeatureType = 'تحت مدیریت';
+                            currentSelectedFeatureId = feature.id || 'PA';
+
+                            document.getElementById('selected-area-name').innerText = name;
+                            document.getElementById('selected-area-type').innerText = 'نوع پهنه: تحت مدیریت';
+                            document.getElementById('selected-area-id').innerText = 'کد پهنه: ' + currentSelectedFeatureId;
+
+                            updateGaugeForCurrentSelection();
+                            map.fitBounds(layer.getBounds());
                         });
                     }
                 }).addTo(map);
-            })
-            .catch(err => console.error('خطا در خواندن protected_areas.json:', err));
+            }).catch(err => console.log('Protected areas load error:', err));
 
-        // ۷. بارگذاری مناطق شکارممنوع
-        let layerHuntingObj = null;
+        // بارگذاری مناطق شکارممنوع
         fetch('hunting_banned.json')
             .then(res => res.json())
             .then(data => {
-                layerHuntingObj = L.geoJSON(data, {
+                huntingLayer = L.geoJSON(data, {
                     style: {
-                        color: '#d97706',
+                        color: '#ffb300',
                         weight: 2,
-                        fillColor: '#f59e0b',
-                        fillOpacity: 0.4
+                        fillColor: '#ffb300',
+                        fillOpacity: 0.35
                     },
                     onEachFeature: (feature, layer) => {
-                        const areaName = extractAreaName(feature.properties);
-                        layer.bindTooltip(areaName, { sticky: true, className: 'glass-panel text-white text-xs px-2 py-1 rounded shadow' });
-                        
+                        const name = feature.properties.Name || feature.properties.NAME || feature.properties.name || 'منطقه شکارممنوع';
                         layer.on('click', () => {
-                            // درج مستقیم نام واقعی منطقه بالای گیج
-                            document.getElementById('selected-area-title').innerText = areaName;
-                            document.getElementById('area-type-display').innerText = "شکارممنوع";
-                            document.getElementById('area-code-display').innerText = feature.properties.id || feature.properties.OBJECTID || "HB";
-                            
-                            // محاسبه شاخص و بروزرسانی گیج دراک
-                            const simulatedVal = Math.random() * 24 + 8;
-                            setDerakGauge(simulatedVal);
+                            currentSelectedFeatureName = name;
+                            currentSelectedFeatureType = 'شکارممنوع';
+                            currentSelectedFeatureId = feature.id || 'HB';
+
+                            document.getElementById('selected-area-name').innerText = name;
+                            document.getElementById('selected-area-type').innerText = 'نوع پهنه: شکارممنوع';
+                            document.getElementById('selected-area-id').innerText = 'کد پهنه: ' + currentSelectedFeatureId;
+
+                            updateGaugeForCurrentSelection();
+                            map.fitBounds(layer.getBounds());
                         });
                     }
                 }).addTo(map);
+            }).catch(err => console.log('Hunting banned load error:', err));
+
+        // بارگذاری فایل پیش‌بینی JSON خروجی اکشن
+        fetch('data/fars_fwi_forecast.json')
+            .then(res => res.json())
+            .then(data => {
+                forecastData = data;
+                if (data.metadata && data.metadata.start_date) {
+                    selectedDateStr = data.metadata.start_date;
+                    dateInput.value = selectedDateStr;
+                }
             })
-            .catch(err => console.error('خطا در خواندن hunting_banned.json:', err));
-
-        // ۸. سوئیچ فعال/غیرفعال کردن لایه‌ها از نوار ابزار
-        document.getElementById('layer-fars').addEventListener('change', (e) => {
-            if (!layerFarsObj) return;
-            if (e.target.checked) map.addLayer(layerFarsObj);
-            else map.removeLayer(layerFarsObj);
-        });
-
-        document.getElementById('layer-protected').addEventListener('change', (e) => {
-            if (!layerProtectedObj) return;
-            if (e.target.checked) map.addLayer(layerProtectedObj);
-            else map.removeLayer(layerProtectedObj);
-        });
-
-        document.getElementById('layer-hunting').addEventListener('change', (e) => {
-            if (!layerHuntingObj) return;
-            if (e.target.checked) map.addLayer(layerHuntingObj);
-            else map.removeLayer(layerHuntingObj);
-        });
-
-        // ۹. منطق کشویی باز و بسته شدن پنل نوار ابزار
-        const drawer = document.getElementById('drawer');
-        const toggleDrawerBtn = document.getElementById('toggle-drawer-btn');
-        const closeDrawerBtn = document.getElementById('close-drawer-btn');
-
-        toggleDrawerBtn.addEventListener('click', () => {
-            drawer.classList.remove('drawer-closed');
-            drawer.classList.add('drawer-open');
-        });
-
-        closeDrawerBtn.addEventListener('click', () => {
-            drawer.classList.remove('drawer-open');
-            drawer.classList.add('drawer-closed');
-        });
-
-        // تغییر تاریخ پیش‌بینی
-        dateSelect.addEventListener('change', () => {
-            const currentVal = parseFloat(document.getElementById('gauge-val-display').innerText) || 10;
-            const updatedVal = Math.min(60, Math.max(1, currentVal + (Math.random() * 8 - 4)));
-            setDerakGauge(updatedVal);
-        });
+            .catch(err => console.log('Forecast JSON load note: using default/fallback values until action runs.'));
     </script>
 </body>
 </html>
