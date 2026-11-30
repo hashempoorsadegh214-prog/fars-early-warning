@@ -1,34 +1,83 @@
-name: Update Fars Early Warning Data
+name: Update Fars Early Warning Forecast
 
 on:
-  schedule:
-    - cron: '0 3 * * * هر روز ساعت ۳ بامداد' # نمونه زمان‌بندی روزانه
   workflow_dispatch:
+    inputs:
+      target_date:
+        description: "Start date in Tehran time (YYYY-MM-DD); leave empty for today"
+        required: false
+        type: string
+      days_ahead:
+        description: "Forecast range in days (0-14)"
+        required: true
+        default: "10"
+        type: string
+
+  schedule:
+    # 06:00 Iran time (02:30 UTC)
+    - cron: "30 2 * * *"
+
+    # 09:00, 12:00, 15:00 and 18:00 Iran time (05:30, 08:30, 11:30, 14:30 UTC)
+    - cron: "30 5,8,11,14 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fars-early-warning-forecast
+  cancel-in-progress: false
 
 jobs:
-  update-data:
+  forecast:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.12"
 
       - name: Install dependencies
         run: |
-          pip install requests
+          python -m pip install --upgrade pip
+          pip install requests geopandas shapely pyproj
 
-      - name: Run forecast update script
+      - name: Fetch and aggregate Fars forecast
+        env:
+          TARGET_DATE: ${{ inputs.target_date }}
+          DAYS_AHEAD: ${{ inputs.days_ahead || '10' }}
+          TZ: Asia/Tehran
         run: |
           python scripts/update_fars_fwi.py
 
-      - name: Commit and push changes
+      - name: Upload forecast reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fars-forecast-artifacts
+          path: |
+            data/fars_fwi_forecast.json
+            data/fars_fwi_forecast.csv
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit updated forecast archive
+        if: success() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/fars_fwi_forecast.json
-          git commit -m "Auto-update Fars regional forecast data [skip ci]" || echo "No changes to commit"
-          git push
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p data
+          git add data/fars_fwi_forecast.json || true
+          git add data/fars_fwi_forecast.csv || true
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update Fars forecast data [skip ci]"
+            git push
+          else
+            echo "No forecast archive changes to commit."
+          fi
