@@ -7,7 +7,6 @@
     
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
     <!-- Vazirmatn Font -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
@@ -42,32 +41,40 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
 
+        /* عنوان کاملاً وسط‌چین */
+        .header-title-container {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            pointer-events: none;
+        }
         .header-title {
             font-size: 15px;
             font-weight: bold;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            display: inline-block;
         }
 
-        .header-controls {
+        .header-left {
+            position: relative;
+            z-index: 1001;
             display: flex;
             align-items: center;
-            gap: 15px;
         }
 
+        /* تقویم آبشاری ۱۰ روزه با LED سبز */
         .date-control {
-            background: rgba(0,0,0,0.3);
-            padding: 5px 12px;
+            background: rgba(0,0,0,0.35);
+            padding: 4px 10px;
             border-radius: 20px;
             font-size: 13px;
             display: flex;
             align-items: center;
             gap: 8px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.25);
         }
 
-        .date-control input[type="date"] {
+        .date-control select {
             background: transparent;
             border: none;
             color: white;
@@ -75,6 +82,11 @@
             font-size: 13px;
             outline: none;
             cursor: pointer;
+            direction: ltr;
+        }
+        .date-control select option {
+            background-color: #222;
+            color: #fff;
         }
 
         /* LED سبز چشمک‌زن */
@@ -89,7 +101,7 @@
 
         @keyframes blink {
             0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.85); }
+            50% { opacity: 0.35; transform: scale(0.85); }
             100% { opacity: 1; transform: scale(1); }
         }
 
@@ -115,7 +127,6 @@
             padding: 8px 16px;
             border-radius: 6px;
             cursor: pointer;
-            font-family: 'Vazirmatn', sans-serif;
             font-weight: bold;
             box-shadow: 0 2px 5px rgba(0,0,0,0.3);
             display: flex;
@@ -126,14 +137,14 @@
             background: #c62828;
         }
 
-        /* منوی کشویی و مخفی سمت راست */
+        /* منوی کشویی سمت راست */
         #sidebar {
             position: absolute;
             top: 55px;
             right: -320px;
-            width: 300px;
+            width: 290px;
             bottom: 0;
-            background: rgba(26, 26, 26, 0.95);
+            background: rgba(22, 22, 22, 0.95);
             backdrop-filter: blur(10px);
             z-index: 1002;
             transition: right 0.3s ease;
@@ -141,7 +152,6 @@
             padding: 15px;
             box-shadow: -4px 0 15px rgba(0,0,0,0.4);
             border-left: 1px solid rgba(255,255,255,0.1);
-            overflow-y: auto;
         }
         #sidebar.open {
             right: 0;
@@ -168,24 +178,19 @@
             cursor: pointer;
         }
 
-        .layer-control-group {
-            margin-bottom: 15px;
-            font-size: 13px;
-        }
-        .layer-control-group label {
+        .layer-item {
             display: flex;
             align-items: center;
             gap: 10px;
             cursor: pointer;
-            padding: 6px 8px;
+            padding: 8px;
             border-radius: 4px;
             background: rgba(255,255,255,0.05);
-        }
-        .layer-control-group label:hover {
-            background: rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+            font-size: 13px;
         }
 
-        /* پنل شناور گیج (پایین سمت چپ) */
+        /* پنل شناور گیج */
         #gauge-panel {
             position: absolute;
             bottom: 20px;
@@ -204,43 +209,45 @@
         .gauge-header-text {
             font-size: 11px;
             color: #aaa;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .gauge-area-name {
             font-size: 14px;
             font-weight: bold;
             color: #ff5252;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        /* گیج دایره‌ای استاندارد */
-        .gauge-container {
+        /* ساختار گیج دایره‌ای استاندارد */
+        .gauge-wrapper {
             position: relative;
             width: 140px;
             height: 140px;
             margin: 0 auto;
         }
-        .gauge-circle {
+        .gauge-bg {
             width: 100%;
             height: 100%;
             border-radius: 50%;
+            /* گرادیان منطبق با راهنما: سبز -> زرد -> نارنجی -> قرمز -> بنفش */
             background: conic-gradient(
-                #00e676 0deg 60deg, 
-                #10b981 60deg 120deg, 
-                #facc15 120deg 180deg, 
-                #fb923c 180deg 240deg, 
-                #f87171 240deg 300deg, 
-                #9333ea 300deg 360deg
+                from 180deg,
+                #00e676 0deg,
+                #facc15 70deg,
+                #fb923c 140deg,
+                #f87171 210deg,
+                #9333ea 280deg,
+                #333333 280deg 360deg
             );
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            transition: background 0.4s ease;
         }
-        .gauge-inner {
+        .gauge-inner-mask {
             width: 112px;
             height: 112px;
             background-color: #1a1a1a;
@@ -251,7 +258,7 @@
             justify-content: center;
         }
         .gauge-value {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             color: #fff;
         }
@@ -260,19 +267,20 @@
             color: #aaa;
         }
 
-        /* راهنمای رنگی زیر گیج */
+        /* نوار راهنمای زیر گیج */
         .gauge-legend-bar {
             height: 6px;
             border-radius: 3px;
-            background: linear-gradient(to right, #00e676, #10b981, #facc15, #fb923c, #f87171, #9333ea);
+            background: linear-gradient(to right, #00e676, #facc15, #fb923c, #f87171, #9333ea);
             margin-top: 12px;
         }
         .gauge-legend-labels {
             display: flex;
             justify-content: space-between;
-            font-size: 9px;
+            font-size: 10px;
             color: #888;
             margin-top: 4px;
+            direction: rtl;
         }
         .gauge-footer-info {
             display: flex;
@@ -287,16 +295,23 @@
 </head>
 <body>
 
-    <!-- هدر سراسری -->
+    <!-- هدر -->
     <div id="header">
-        <div class="header-title">سامانه هشدار زودهنگام احتمال وقوع حریق در مناطق تحت مدیریت حفاظت محیط‌زیست استان فارس</div>
-        <div class="header-controls">
+        <div class="header-left">
             <div class="date-control">
                 <span class="led-green"></span>
                 <span>تاریخ پیش‌بینی:</span>
-                <input type="date" id="forecast-date-input">
+                <select id="forecast-dropdown">
+                    <option value="">در حال دریافت...</option>
+                </select>
             </div>
         </div>
+
+        <div class="header-title-container">
+            <div class="header-title">سامانه هشدار زودهنگام احتمال وقوع حریق در مناطق تحت مدیریت حفاظت محیط‌زیست استان فارس</div>
+        </div>
+
+        <div style="width: 50px;"></div>
     </div>
 
     <!-- دکمه نوار ابزار -->
@@ -304,37 +319,33 @@
         <span>نوار ابزار</span>
     </button>
 
-    <!-- منوی کشویی سمت راست -->
+    <!-- منوی کشویی سمت راست (حذف موارد اضافی و حفظ موارد مجاز) -->
     <div id="sidebar">
         <div class="sidebar-header">
-            <h3>لایه های نقشه</h3>
+            <h3>لایه‌های نقشه</h3>
             <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
         </div>
-        <div class="layer-control-group">
-            <label>
-                <input type="checkbox" id="layer-protected" checked onchange="toggleLayer('protected')">
-                <span>مناطق تحت مدیریت</span>
-            </label>
+        <div class="layer-item">
+            <input type="checkbox" id="layer-protected" checked onchange="toggleLayer('protected')">
+            <span>مناطق تحت مدیریت</span>
         </div>
-        <div class="layer-control-group">
-            <label>
-                <input type="checkbox" id="layer-hunting" checked onchange="toggleLayer('hunting')">
-                <span>مناطق شکارممنوع</span>
-            </label>
+        <div class="layer-item">
+            <input type="checkbox" id="layer-hunting" checked onchange="toggleLayer('hunting')">
+            <span>مناطق شکارممنوع</span>
         </div>
     </div>
 
     <!-- نقشه Leaflet -->
     <div id="map"></div>
 
-    <!-- پنل گیج (پایین سمت چپ) -->
+    <!-- پنل گیج -->
     <div id="gauge-panel">
         <div class="gauge-header-text">منطقه انتخاب شده:</div>
         <div class="gauge-area-name" id="selected-area-name">لطفاً یک منطقه روی نقشه انتخاب کنید</div>
         
-        <div class="gauge-container">
-            <div class="gauge-circle">
-                <div class="gauge-inner">
+        <div class="gauge-wrapper">
+            <div class="gauge-bg" id="gauge-bg-elem">
+                <div class="gauge-inner-mask">
                     <div class="gauge-value" id="gauge-val-text">--</div>
                     <div class="gauge-label">میانگین شاخص</div>
                 </div>
@@ -343,10 +354,10 @@
 
         <div class="gauge-legend-bar"></div>
         <div class="gauge-legend-labels">
-            <span>کم</span>
-            <span>متوسط</span>
-            <span>زیاد</span>
             <span>بحرانی</span>
+            <span>زیاد</span>
+            <span>متوسط</span>
+            <span>کم</span>
         </div>
 
         <div class="gauge-footer-info">
@@ -355,10 +366,9 @@
         </div>
     </div>
 
-    <!-- Leaflet JS -->
+    <!-- اسکریپت‌ها -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        // راه‌اندازی نقشه با پس‌زمینه Google Hybrid
         const map = L.map('map', { zoomControl: false }).setView([29.5916, 52.5837], 8);
         L.control.zoom({ position: 'topleft' }).addTo(map);
 
@@ -368,23 +378,11 @@
             attribution: '&copy; Google Maps'
         }).addTo(map);
 
-        let farsBoundaryLayer = null;
         let protectedLayer = null;
         let huntingLayer = null;
-
+        let highlightBoxLayer = null; // کادر دور منطقه انتخاب‌شده
         let forecastData = null;
         let selectedDateStr = '';
-
-        // تنظیم تاریخ پیش‌فرض امروز
-        const todayStr = new Date().toISOString().split('T')[0];
-        const dateInput = document.getElementById('forecast-date-input');
-        dateInput.value = todayStr;
-        selectedDateStr = todayStr;
-
-        dateInput.addEventListener('change', (e) => {
-            selectedDateStr = e.target.value;
-            updateGaugeForCurrentSelection();
-        });
 
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
@@ -408,13 +406,39 @@
         }
 
         let currentSelectedFeatureName = null;
-        let currentSelectedFeatureType = null;
-        let currentSelectedFeatureId = null;
+
+        // تابع به‌روزرسانی گیج و زاویه رنگ بر اساس شاخص FWI
+        function updateGaugeValue(val) {
+            const valElem = document.getElementById('gauge-val-text');
+            const bgElem = document.getElementById('gauge-bg-elem');
+
+            if (val === null || val === undefined || isNaN(val)) {
+                valElem.innerText = '--';
+                bgElem.style.background = '#333';
+                return;
+            }
+
+            valElem.innerText = Number(val).toFixed(1);
+
+            // حداکثر مقیاس FWI روی ۵۰ لحاظ می‌شود
+            const clamped = Math.max(0, Math.min(50, val));
+            const deg = Math.round((clamped / 50) * 280);
+
+            bgElem.style.background = `conic-gradient(
+                from 180deg,
+                #00e676 0deg,
+                #facc15 70deg,
+                #fb923c 140deg,
+                #f87171 210deg,
+                #9333ea 280deg,
+                #222222 ${deg}deg 360deg
+            )`;
+        }
 
         function updateGaugeForCurrentSelection() {
             if (!currentSelectedFeatureName) return;
 
-            let fwiVal = 12.5; // مقدار پیش‌فرض
+            let fwiVal = null;
             if (forecastData && forecastData.areas && forecastData.areas[currentSelectedFeatureName]) {
                 const areaInfo = forecastData.areas[currentSelectedFeatureName];
                 if (areaInfo.forecast && areaInfo.forecast[selectedDateStr]) {
@@ -422,24 +446,50 @@
                 }
             }
 
-            document.getElementById('gauge-val-text').innerText = fwiVal;
+            updateGaugeValue(fwiVal);
         }
 
-        // بارگذاری مرز استان فارس (قرمز پیوسته)
+        // رسم کادر مستطیلی برجسته دور منطقه انتخاب‌شده
+        function highlightFeatureBounds(layer) {
+            if (highlightBoxLayer) {
+                map.removeLayer(highlightBoxLayer);
+            }
+            const bounds = layer.getBounds();
+            highlightBoxLayer = L.rectangle(bounds, {
+                color: '#ffffff',
+                weight: 2,
+                dashArray: '4, 4',
+                fillOpacity: 0
+            }).addTo(map);
+        }
+
+        // رویداد کلیک روی هر پهنه
+        function handleFeatureClick(feature, layer, typeName, defaultId) {
+            const name = feature.properties.Name || feature.properties.NAME || feature.properties.name || 'منطقه انتخابی';
+            currentSelectedFeatureName = name;
+
+            document.getElementById('selected-area-name').innerText = name;
+            document.getElementById('selected-area-type').innerText = 'نوع پهنه: ' + typeName;
+            document.getElementById('selected-area-id').innerText = 'کد پهنه: ' + (feature.id || defaultId);
+
+            highlightFeatureBounds(layer);
+            updateGaugeForCurrentSelection();
+        }
+
+        // ۱. مرز استان فارس (قرمز پیوسته و بدون چک‌باکس در منو)
         fetch('fars.json')
             .then(res => res.json())
             .then(data => {
-                farsBoundaryLayer = L.geoJSON(data, {
+                L.geoJSON(data, {
                     style: {
                         color: '#ff1744',
-                        weight: 3,
-                        fillOpacity: 0,
-                        dashArray: null
+                        weight: 3.5,
+                        fillOpacity: 0
                     }
                 }).addTo(map);
-            }).catch(err => console.log('Fars boundary load error:', err));
+            }).catch(e => console.log('fars.json load note:', e));
 
-        // بارگذاری مناطق تحت مدیریت
+        // ۲. مناطق تحت مدیریت
         fetch('protected_areas.json')
             .then(res => res.json())
             .then(data => {
@@ -451,24 +501,12 @@
                         fillOpacity: 0.35
                     },
                     onEachFeature: (feature, layer) => {
-                        const name = feature.properties.Name || feature.properties.NAME || feature.properties.name || 'منطقه تحت مدیریت';
-                        layer.on('click', () => {
-                            currentSelectedFeatureName = name;
-                            currentSelectedFeatureType = 'تحت مدیریت';
-                            currentSelectedFeatureId = feature.id || 'PA';
-
-                            document.getElementById('selected-area-name').innerText = name;
-                            document.getElementById('selected-area-type').innerText = 'نوع پهنه: تحت مدیریت';
-                            document.getElementById('selected-area-id').innerText = 'کد پهنه: ' + currentSelectedFeatureId;
-
-                            updateGaugeForCurrentSelection();
-                            map.fitBounds(layer.getBounds());
-                        });
+                        layer.on('click', () => handleFeatureClick(feature, layer, 'تحت مدیریت', 'PA'));
                     }
                 }).addTo(map);
-            }).catch(err => console.log('Protected areas load error:', err));
+            }).catch(e => console.log('protected_areas.json load note:', e));
 
-        // بارگذاری مناطق شکارممنوع
+        // ۳. مناطق شکارممنوع
         fetch('hunting_banned.json')
             .then(res => res.json())
             .then(data => {
@@ -480,34 +518,52 @@
                         fillOpacity: 0.35
                     },
                     onEachFeature: (feature, layer) => {
-                        const name = feature.properties.Name || feature.properties.NAME || feature.properties.name || 'منطقه شکارممنوع';
-                        layer.on('click', () => {
-                            currentSelectedFeatureName = name;
-                            currentSelectedFeatureType = 'شکارممنوع';
-                            currentSelectedFeatureId = feature.id || 'HB';
-
-                            document.getElementById('selected-area-name').innerText = name;
-                            document.getElementById('selected-area-type').innerText = 'نوع پهنه: شکارممنوع';
-                            document.getElementById('selected-area-id').innerText = 'کد پهنه: ' + currentSelectedFeatureId;
-
-                            updateGaugeForCurrentSelection();
-                            map.fitBounds(layer.getBounds());
-                        });
+                        layer.on('click', () => handleFeatureClick(feature, layer, 'شکارممنوع', 'HB'));
                     }
                 }).addTo(map);
-            }).catch(err => console.log('Hunting banned load error:', err));
+            }).catch(e => console.log('hunting_banned.json load note:', e));
 
-        // بارگذاری فایل پیش‌بینی JSON خروجی اکشن
+        // ۴. پر کردن منوی آبشاری ۱۰ روزه از فایل پیش‌بینی
+        const dropdown = document.getElementById('forecast-dropdown');
+        dropdown.addEventListener('change', (e) => {
+            selectedDateStr = e.target.value;
+            updateGaugeForCurrentSelection();
+        });
+
         fetch('data/fars_fwi_forecast.json')
             .then(res => res.json())
             .then(data => {
                 forecastData = data;
-                if (data.metadata && data.metadata.start_date) {
-                    selectedDateStr = data.metadata.start_date;
-                    dateInput.value = selectedDateStr;
+                dropdown.innerHTML = '';
+
+                // دریافت بازه تاریخ‌ها از خلاصه استانی یا متادیتا
+                let dateList = [];
+                if (data.provincial_summary) {
+                    dateList = Object.keys(data.provincial_summary).sort();
                 }
+
+                if (dateList.length > 0) {
+                    dateList.forEach((dStr, idx) => {
+                        const opt = document.createElement('option');
+                        opt.value = dStr;
+                        opt.innerText = (idx === 0) ? `امروز (${dStr})` : `روز ${idx + 1} (${dStr})`;
+                        dropdown.appendChild(opt);
+                    });
+                    selectedDateStr = dateList[0];
+                    dropdown.value = selectedDateStr;
+                } else {
+                    const fallbackDate = new Date().toISOString().split('T')[0];
+                    dropdown.innerHTML = `<option value="${fallbackDate}">${fallbackDate}</option>`;
+                    selectedDateStr = fallbackDate;
+                }
+
+                updateGaugeForCurrentSelection();
             })
-            .catch(err => console.log('Forecast JSON load note: using default/fallback values until action runs.'));
+            .catch(() => {
+                const fallbackDate = new Date().toISOString().split('T')[0];
+                dropdown.innerHTML = `<option value="${fallbackDate}">${fallbackDate}</option>`;
+                selectedDateStr = fallbackDate;
+            });
     </script>
 </body>
 </html>
