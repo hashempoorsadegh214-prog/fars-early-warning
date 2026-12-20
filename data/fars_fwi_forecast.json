@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_tehran": "2026-12-20T12:02:19.738858+03:30",
+    "generated_at_tehran": "2026-12-20T14:30:21.376924+03:30",
     "source": "https://api.effis.emergency.copernicus.eu/rest/2/burntareas/charts/wms",
     "start_date": "2026-12-20",
     "end_date": "2026-12-30",
@@ -8,44 +8,44 @@
   },
   "provincial_summary": {
     "2026-12-20": {
-      "mean_fwi": -2070.02,
-      "max_fwi": 3.73
+      "mean_fwi": -2069.97,
+      "max_fwi": 4.02
     },
     "2026-12-21": {
-      "mean_fwi": -2069.4,
-      "max_fwi": 5.67
+      "mean_fwi": -2069.28,
+      "max_fwi": 5.95
     },
     "2026-12-22": {
-      "mean_fwi": -2067.88,
-      "max_fwi": 7.8
+      "mean_fwi": -2067.85,
+      "max_fwi": 7.94
     },
     "2026-12-23": {
-      "mean_fwi": -2066.92,
-      "max_fwi": 9.24
+      "mean_fwi": -2067.11,
+      "max_fwi": 9.56
     },
     "2026-12-24": {
-      "mean_fwi": -2065.28,
-      "max_fwi": 13.38
+      "mean_fwi": -2065.93,
+      "max_fwi": 12.2
     },
     "2026-12-25": {
-      "mean_fwi": -2065.91,
-      "max_fwi": 10.88
+      "mean_fwi": -2064.92,
+      "max_fwi": 15.83
     },
     "2026-12-26": {
-      "mean_fwi": -2065.58,
-      "max_fwi": 14.03
+      "mean_fwi": -2065.41,
+      "max_fwi": 12.98
     },
     "2026-12-27": {
-      "mean_fwi": -2065.32,
-      "max_fwi": 12.78
+      "mean_fwi": -2065.66,
+      "max_fwi": 11.12
     },
     "2026-12-28": {
-      "mean_fwi": -2063.95,
-      "max_fwi": 20.53
+      "mean_fwi": -2065.16,
+      "max_fwi": 16.37
     },
     "2026-12-29": {
-      "mean_fwi": 12.0,
-      "max_fwi": 12.0
+      "mean_fwi": -2063.62,
+      "max_fwi": 20.77
     },
     "2026-12-30": {
       "mean_fwi": 12.0,
@@ -59,43 +59,43 @@
       "forecast": {
         "2026-12-20": {
           "mean_fwi": 0.41,
-          "max_fwi": 0.65
+          "max_fwi": 0.66
         },
         "2026-12-21": {
-          "mean_fwi": 0.97,
-          "max_fwi": 2.27
+          "mean_fwi": 1.11,
+          "max_fwi": 2.6
         },
         "2026-12-22": {
-          "mean_fwi": 2.15,
-          "max_fwi": 4.16
+          "mean_fwi": 2.34,
+          "max_fwi": 4.45
         },
         "2026-12-23": {
-          "mean_fwi": 3.61,
-          "max_fwi": 5.41
+          "mean_fwi": 3.73,
+          "max_fwi": 5.65
         },
         "2026-12-24": {
-          "mean_fwi": 5.92,
-          "max_fwi": 8.1
+          "mean_fwi": 6.02,
+          "max_fwi": 7.64
         },
         "2026-12-25": {
-          "mean_fwi": 4.92,
-          "max_fwi": 6.46
+          "mean_fwi": 6.67,
+          "max_fwi": 8.24
         },
         "2026-12-26": {
-          "mean_fwi": 5.1,
-          "max_fwi": 6.37
+          "mean_fwi": 5.23,
+          "max_fwi": 6.55
         },
         "2026-12-27": {
-          "mean_fwi": 5.52,
-          "max_fwi": 6.77
+          "mean_fwi": 5.15,
+          "max_fwi": 6.6
         },
         "2026-12-28": {
-          "mean_fwi": 7.65,
-          "max_fwi": 9.43
+          "mean_fwi": 5.66,
+          "max_fwi": 6.87
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 9.35,
+          "max_fwi": 11.43
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -108,44 +108,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 0.97,
-          "max_fwi": 1.46
+          "mean_fwi": 1.08,
+          "max_fwi": 1.6
         },
         "2026-12-21": {
-          "mean_fwi": 1.32,
-          "max_fwi": 1.96
+          "mean_fwi": 1.43,
+          "max_fwi": 2.15
         },
         "2026-12-22": {
-          "mean_fwi": 4.17,
-          "max_fwi": 5.24
+          "mean_fwi": 3.92,
+          "max_fwi": 4.89
         },
         "2026-12-23": {
-          "mean_fwi": 6.13,
-          "max_fwi": 7.38
+          "mean_fwi": 5.48,
+          "max_fwi": 6.51
         },
         "2026-12-24": {
-          "mean_fwi": 8.04,
-          "max_fwi": 9.76
+          "mean_fwi": 6.76,
+          "max_fwi": 7.95
         },
         "2026-12-25": {
-          "mean_fwi": 7.74,
-          "max_fwi": 9.25
+          "mean_fwi": 9.3,
+          "max_fwi": 11.31
         },
         "2026-12-26": {
-          "mean_fwi": 8.0,
-          "max_fwi": 9.66
+          "mean_fwi": 7.8,
+          "max_fwi": 9.71
         },
         "2026-12-27": {
-          "mean_fwi": 6.92,
-          "max_fwi": 8.02
+          "mean_fwi": 6.58,
+          "max_fwi": 7.74
         },
         "2026-12-28": {
-          "mean_fwi": 8.92,
-          "max_fwi": 9.91
+          "mean_fwi": 6.4,
+          "max_fwi": 7.29
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 8.96,
+          "max_fwi": 9.52
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -158,44 +158,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -7498.62,
-          "max_fwi": 2.53
+          "mean_fwi": -7498.49,
+          "max_fwi": 3.03
         },
         "2026-12-21": {
-          "mean_fwi": -7498.44,
-          "max_fwi": 3.26
+          "mean_fwi": -7498.36,
+          "max_fwi": 3.54
         },
         "2026-12-22": {
-          "mean_fwi": -7497.87,
-          "max_fwi": 5.53
+          "mean_fwi": -7497.76,
+          "max_fwi": 5.98
         },
         "2026-12-23": {
-          "mean_fwi": -7497.35,
-          "max_fwi": 7.59
+          "mean_fwi": -7497.22,
+          "max_fwi": 8.12
         },
         "2026-12-24": {
-          "mean_fwi": -7496.4,
-          "max_fwi": 11.38
+          "mean_fwi": -7496.78,
+          "max_fwi": 9.87
         },
         "2026-12-25": {
-          "mean_fwi": -7495.74,
-          "max_fwi": 14.06
+          "mean_fwi": -7495.23,
+          "max_fwi": 16.07
         },
         "2026-12-26": {
-          "mean_fwi": -7495.7,
-          "max_fwi": 14.21
+          "mean_fwi": -7495.49,
+          "max_fwi": 15.05
         },
         "2026-12-27": {
-          "mean_fwi": -7496.04,
-          "max_fwi": 12.85
+          "mean_fwi": -7495.73,
+          "max_fwi": 14.07
         },
         "2026-12-28": {
-          "mean_fwi": -7495.67,
-          "max_fwi": 14.31
+          "mean_fwi": -7495.47,
+          "max_fwi": 15.11
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -7494.88,
+          "max_fwi": 17.47
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -212,40 +212,40 @@
           "max_fwi": 0.01
         },
         "2026-12-21": {
-          "mean_fwi": 0.07,
-          "max_fwi": 0.07
+          "mean_fwi": 0.08,
+          "max_fwi": 0.08
         },
         "2026-12-22": {
           "mean_fwi": 0.16,
           "max_fwi": 0.16
         },
         "2026-12-23": {
-          "mean_fwi": 0.22,
-          "max_fwi": 0.22
+          "mean_fwi": 0.25,
+          "max_fwi": 0.25
         },
         "2026-12-24": {
-          "mean_fwi": 0.44,
-          "max_fwi": 0.44
+          "mean_fwi": 0.47,
+          "max_fwi": 0.47
         },
         "2026-12-25": {
-          "mean_fwi": 0.41,
-          "max_fwi": 0.41
+          "mean_fwi": 0.64,
+          "max_fwi": 0.64
         },
         "2026-12-26": {
-          "mean_fwi": 0.54,
-          "max_fwi": 0.54
+          "mean_fwi": 0.81,
+          "max_fwi": 0.81
         },
         "2026-12-27": {
-          "mean_fwi": 0.82,
-          "max_fwi": 0.82
+          "mean_fwi": 1.56,
+          "max_fwi": 1.56
         },
         "2026-12-28": {
-          "mean_fwi": 3.72,
-          "max_fwi": 3.72
+          "mean_fwi": 3.06,
+          "max_fwi": 3.06
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 6.99,
+          "max_fwi": 6.99
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -258,44 +258,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -7497.0,
-          "max_fwi": 9.0
+          "mean_fwi": -7496.96,
+          "max_fwi": 9.15
         },
         "2026-12-21": {
-          "mean_fwi": -7497.5,
-          "max_fwi": 6.99
+          "mean_fwi": -7497.29,
+          "max_fwi": 7.83
         },
         "2026-12-22": {
-          "mean_fwi": -7495.45,
-          "max_fwi": 15.18
+          "mean_fwi": -7495.48,
+          "max_fwi": 15.08
         },
         "2026-12-23": {
-          "mean_fwi": -7495.11,
-          "max_fwi": 16.55
+          "mean_fwi": -7495.65,
+          "max_fwi": 14.39
         },
         "2026-12-24": {
-          "mean_fwi": -7494.41,
-          "max_fwi": 19.37
+          "mean_fwi": -7493.73,
+          "max_fwi": 22.08
         },
         "2026-12-25": {
-          "mean_fwi": -7495.44,
-          "max_fwi": 15.22
+          "mean_fwi": -7493.76,
+          "max_fwi": 21.95
         },
         "2026-12-26": {
-          "mean_fwi": -7495.96,
-          "max_fwi": 13.16
+          "mean_fwi": -7495.36,
+          "max_fwi": 15.58
         },
         "2026-12-27": {
-          "mean_fwi": -7495.76,
-          "max_fwi": 13.95
+          "mean_fwi": -7495.82,
+          "max_fwi": 13.74
         },
         "2026-12-28": {
-          "mean_fwi": -7495.44,
-          "max_fwi": 15.25
+          "mean_fwi": -7495.69,
+          "max_fwi": 14.22
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -7495.08,
+          "max_fwi": 16.68
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -344,8 +344,8 @@
           "max_fwi": -9999.0
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -9999.0,
+          "max_fwi": -9999.0
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -358,44 +358,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 0.06,
+          "mean_fwi": 0.08,
           "max_fwi": 0.13
         },
         "2026-12-21": {
-          "mean_fwi": 0.41,
+          "mean_fwi": 0.43,
           "max_fwi": 0.54
         },
         "2026-12-22": {
-          "mean_fwi": 0.97,
-          "max_fwi": 1.71
+          "mean_fwi": 1.08,
+          "max_fwi": 1.82
         },
         "2026-12-23": {
-          "mean_fwi": 2.97,
-          "max_fwi": 3.94
+          "mean_fwi": 2.45,
+          "max_fwi": 3.17
         },
         "2026-12-24": {
-          "mean_fwi": 5.43,
-          "max_fwi": 5.99
+          "mean_fwi": 3.52,
+          "max_fwi": 4.3
         },
         "2026-12-25": {
-          "mean_fwi": 6.81,
-          "max_fwi": 7.75
+          "mean_fwi": 5.43,
+          "max_fwi": 6.16
         },
         "2026-12-26": {
-          "mean_fwi": 7.82,
-          "max_fwi": 8.56
+          "mean_fwi": 6.68,
+          "max_fwi": 7.18
         },
         "2026-12-27": {
-          "mean_fwi": 8.13,
-          "max_fwi": 8.68
+          "mean_fwi": 7.16,
+          "max_fwi": 7.54
         },
         "2026-12-28": {
-          "mean_fwi": 12.63,
-          "max_fwi": 13.73
+          "mean_fwi": 9.51,
+          "max_fwi": 9.91
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 12.47,
+          "max_fwi": 13.57
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -408,44 +408,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -7499.1,
-          "max_fwi": 0.59
+          "mean_fwi": -7499.09,
+          "max_fwi": 0.63
         },
         "2026-12-21": {
-          "mean_fwi": -7499.03,
-          "max_fwi": 0.88
+          "mean_fwi": -7499.04,
+          "max_fwi": 0.84
         },
         "2026-12-22": {
-          "mean_fwi": -7498.61,
-          "max_fwi": 2.55
+          "mean_fwi": -7498.74,
+          "max_fwi": 2.05
         },
         "2026-12-23": {
-          "mean_fwi": -7498.28,
-          "max_fwi": 3.87
+          "mean_fwi": -7498.38,
+          "max_fwi": 3.47
         },
         "2026-12-24": {
-          "mean_fwi": -7497.8,
-          "max_fwi": 5.81
+          "mean_fwi": -7497.9,
+          "max_fwi": 5.41
         },
         "2026-12-25": {
-          "mean_fwi": -7497.75,
-          "max_fwi": 5.99
+          "mean_fwi": -7497.76,
+          "max_fwi": 5.96
         },
         "2026-12-26": {
-          "mean_fwi": -7496.84,
-          "max_fwi": 9.66
+          "mean_fwi": -7497.18,
+          "max_fwi": 8.3
         },
         "2026-12-27": {
-          "mean_fwi": -7496.35,
-          "max_fwi": 11.6
+          "mean_fwi": -7496.48,
+          "max_fwi": 11.08
         },
         "2026-12-28": {
-          "mean_fwi": -7493.71,
-          "max_fwi": 22.17
+          "mean_fwi": -7496.14,
+          "max_fwi": 12.43
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -7494.04,
+          "max_fwi": 20.82
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -459,43 +459,43 @@
       "forecast": {
         "2026-12-20": {
           "mean_fwi": 0.07,
-          "max_fwi": 0.1
+          "max_fwi": 0.11
         },
         "2026-12-21": {
-          "mean_fwi": 0.28,
-          "max_fwi": 0.3
+          "mean_fwi": 0.29,
+          "max_fwi": 0.33
         },
         "2026-12-22": {
           "mean_fwi": 0.68,
-          "max_fwi": 0.79
+          "max_fwi": 0.87
         },
         "2026-12-23": {
-          "mean_fwi": 1.65,
-          "max_fwi": 2.12
+          "mean_fwi": 1.54,
+          "max_fwi": 2.14
         },
         "2026-12-24": {
-          "mean_fwi": 4.77,
-          "max_fwi": 5.35
+          "mean_fwi": 3.17,
+          "max_fwi": 4.11
         },
         "2026-12-25": {
-          "mean_fwi": 5.37,
-          "max_fwi": 6.26
+          "mean_fwi": 5.49,
+          "max_fwi": 6.15
         },
         "2026-12-26": {
-          "mean_fwi": 5.36,
-          "max_fwi": 5.54
+          "mean_fwi": 4.86,
+          "max_fwi": 5.48
         },
         "2026-12-27": {
-          "mean_fwi": 5.44,
-          "max_fwi": 5.69
+          "mean_fwi": 4.75,
+          "max_fwi": 5.17
         },
         "2026-12-28": {
-          "mean_fwi": 9.65,
-          "max_fwi": 11.34
+          "mean_fwi": 7.42,
+          "max_fwi": 7.96
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 10.39,
+          "max_fwi": 12.12
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -508,44 +508,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 2.16,
-          "max_fwi": 3.0
+          "mean_fwi": 2.19,
+          "max_fwi": 3.26
         },
         "2026-12-21": {
-          "mean_fwi": 3.08,
-          "max_fwi": 4.95
+          "mean_fwi": 2.97,
+          "max_fwi": 4.99
         },
         "2026-12-22": {
-          "mean_fwi": 4.75,
-          "max_fwi": 7.23
+          "mean_fwi": 4.35,
+          "max_fwi": 6.71
         },
         "2026-12-23": {
-          "mean_fwi": 6.08,
-          "max_fwi": 9.01
+          "mean_fwi": 4.81,
+          "max_fwi": 7.19
         },
         "2026-12-24": {
-          "mean_fwi": 8.5,
-          "max_fwi": 10.68
+          "mean_fwi": 6.77,
+          "max_fwi": 9.39
         },
         "2026-12-25": {
-          "mean_fwi": 7.29,
-          "max_fwi": 7.99
+          "mean_fwi": 7.17,
+          "max_fwi": 9.37
         },
         "2026-12-26": {
-          "mean_fwi": 7.58,
-          "max_fwi": 8.33
+          "mean_fwi": 6.1,
+          "max_fwi": 8.03
         },
         "2026-12-27": {
-          "mean_fwi": 7.59,
-          "max_fwi": 8.21
+          "mean_fwi": 6.22,
+          "max_fwi": 7.88
         },
         "2026-12-28": {
-          "mean_fwi": 8.97,
-          "max_fwi": 9.47
+          "mean_fwi": 6.75,
+          "max_fwi": 7.63
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 8.8,
+          "max_fwi": 9.71
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -558,44 +558,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 1.78,
-          "max_fwi": 3.92
+          "mean_fwi": 1.76,
+          "max_fwi": 3.79
         },
         "2026-12-21": {
-          "mean_fwi": 2.92,
-          "max_fwi": 6.29
+          "mean_fwi": 3.47,
+          "max_fwi": 6.73
         },
         "2026-12-22": {
-          "mean_fwi": 7.15,
-          "max_fwi": 12.04
+          "mean_fwi": 7.61,
+          "max_fwi": 12.13
         },
         "2026-12-23": {
           "mean_fwi": 8.69,
-          "max_fwi": 13.02
+          "max_fwi": 11.83
         },
         "2026-12-24": {
-          "mean_fwi": 11.57,
-          "max_fwi": 15.37
+          "mean_fwi": 11.93,
+          "max_fwi": 16.42
         },
         "2026-12-25": {
-          "mean_fwi": 7.16,
-          "max_fwi": 9.3
+          "mean_fwi": 10.67,
+          "max_fwi": 14.49
         },
         "2026-12-26": {
-          "mean_fwi": 7.78,
-          "max_fwi": 10.05
+          "mean_fwi": 9.19,
+          "max_fwi": 12.91
         },
         "2026-12-27": {
-          "mean_fwi": 9.17,
-          "max_fwi": 10.56
+          "mean_fwi": 9.36,
+          "max_fwi": 11.63
         },
         "2026-12-28": {
-          "mean_fwi": 10.34,
-          "max_fwi": 12.09
+          "mean_fwi": 9.01,
+          "max_fwi": 10.78
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 10.7,
+          "max_fwi": 11.73
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -609,43 +609,43 @@
       "forecast": {
         "2026-12-20": {
           "mean_fwi": 1.04,
-          "max_fwi": 1.54
+          "max_fwi": 1.47
         },
         "2026-12-21": {
-          "mean_fwi": 1.74,
-          "max_fwi": 2.73
+          "mean_fwi": 2.18,
+          "max_fwi": 3.47
         },
         "2026-12-22": {
-          "mean_fwi": 5.58,
-          "max_fwi": 8.48
+          "mean_fwi": 6.23,
+          "max_fwi": 8.93
         },
         "2026-12-23": {
-          "mean_fwi": 7.69,
-          "max_fwi": 10.26
+          "mean_fwi": 8.29,
+          "max_fwi": 9.86
         },
         "2026-12-24": {
-          "mean_fwi": 12.03,
-          "max_fwi": 15.37
+          "mean_fwi": 12.01,
+          "max_fwi": 14.74
         },
         "2026-12-25": {
-          "mean_fwi": 7.25,
-          "max_fwi": 8.47
+          "mean_fwi": 11.75,
+          "max_fwi": 14.49
         },
         "2026-12-26": {
-          "mean_fwi": 8.12,
-          "max_fwi": 8.18
+          "mean_fwi": 9.74,
+          "max_fwi": 9.93
         },
         "2026-12-27": {
-          "mean_fwi": 9.16,
-          "max_fwi": 9.54
+          "mean_fwi": 9.52,
+          "max_fwi": 10.04
         },
         "2026-12-28": {
-          "mean_fwi": 9.78,
-          "max_fwi": 10.37
+          "mean_fwi": 9.15,
+          "max_fwi": 10.01
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 10.35,
+          "max_fwi": 11.73
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -662,40 +662,40 @@
           "max_fwi": 0.02
         },
         "2026-12-21": {
-          "mean_fwi": 0.08,
-          "max_fwi": 0.09
+          "mean_fwi": 0.09,
+          "max_fwi": 0.11
         },
         "2026-12-22": {
-          "mean_fwi": 0.17,
-          "max_fwi": 0.18
+          "mean_fwi": 0.16,
+          "max_fwi": 0.17
         },
         "2026-12-23": {
-          "mean_fwi": 0.27,
-          "max_fwi": 0.3
+          "mean_fwi": 0.24,
+          "max_fwi": 0.27
         },
         "2026-12-24": {
-          "mean_fwi": 0.43,
-          "max_fwi": 0.47
+          "mean_fwi": 0.45,
+          "max_fwi": 0.49
         },
         "2026-12-25": {
-          "mean_fwi": 0.42,
-          "max_fwi": 0.48
+          "mean_fwi": 0.61,
+          "max_fwi": 0.67
         },
         "2026-12-26": {
-          "mean_fwi": 0.57,
-          "max_fwi": 0.62
+          "mean_fwi": 0.68,
+          "max_fwi": 0.73
         },
         "2026-12-27": {
-          "mean_fwi": 0.85,
+          "mean_fwi": 0.86,
           "max_fwi": 0.88
         },
         "2026-12-28": {
-          "mean_fwi": 2.48,
-          "max_fwi": 2.72
+          "mean_fwi": 1.58,
+          "max_fwi": 1.66
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 4.09,
+          "max_fwi": 4.54
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -708,44 +708,44 @@
       "type": "protected",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 1.13,
-          "max_fwi": 1.73
+          "mean_fwi": 1.19,
+          "max_fwi": 1.88
         },
         "2026-12-21": {
-          "mean_fwi": 2.79,
-          "max_fwi": 3.39
+          "mean_fwi": 2.97,
+          "max_fwi": 3.54
         },
         "2026-12-22": {
-          "mean_fwi": 5.04,
-          "max_fwi": 5.54
+          "mean_fwi": 4.86,
+          "max_fwi": 5.31
         },
         "2026-12-23": {
-          "mean_fwi": 4.89,
-          "max_fwi": 5.29
+          "mean_fwi": 5.13,
+          "max_fwi": 5.72
         },
         "2026-12-24": {
-          "mean_fwi": 6.02,
-          "max_fwi": 6.74
+          "mean_fwi": 6.54,
+          "max_fwi": 7.62
         },
         "2026-12-25": {
-          "mean_fwi": 5.82,
-          "max_fwi": 6.51
+          "mean_fwi": 6.48,
+          "max_fwi": 7.62
         },
         "2026-12-26": {
-          "mean_fwi": 8.27,
-          "max_fwi": 9.02
+          "mean_fwi": 6.42,
+          "max_fwi": 7.04
         },
         "2026-12-27": {
-          "mean_fwi": 8.43,
-          "max_fwi": 8.8
+          "mean_fwi": 6.75,
+          "max_fwi": 7.51
         },
         "2026-12-28": {
-          "mean_fwi": 11.04,
-          "max_fwi": 12.5
+          "mean_fwi": 8.02,
+          "max_fwi": 8.79
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 10.07,
+          "max_fwi": 11.59
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -759,43 +759,43 @@
       "forecast": {
         "2026-12-20": {
           "mean_fwi": 0.27,
-          "max_fwi": 0.33
+          "max_fwi": 0.34
         },
         "2026-12-21": {
-          "mean_fwi": 0.44,
-          "max_fwi": 0.59
+          "mean_fwi": 0.45,
+          "max_fwi": 0.6
         },
         "2026-12-22": {
-          "mean_fwi": 0.82,
-          "max_fwi": 1.15
+          "mean_fwi": 0.75,
+          "max_fwi": 1.02
         },
         "2026-12-23": {
-          "mean_fwi": 1.63,
-          "max_fwi": 2.31
+          "mean_fwi": 1.26,
+          "max_fwi": 1.79
         },
         "2026-12-24": {
-          "mean_fwi": 2.35,
-          "max_fwi": 2.55
+          "mean_fwi": 2.47,
+          "max_fwi": 2.96
         },
         "2026-12-25": {
           "mean_fwi": 2.7,
-          "max_fwi": 3.14
+          "max_fwi": 3.08
         },
         "2026-12-26": {
-          "mean_fwi": 4.58,
-          "max_fwi": 5.02
+          "mean_fwi": 3.22,
+          "max_fwi": 3.3
         },
         "2026-12-27": {
-          "mean_fwi": 5.23,
-          "max_fwi": 5.71
+          "mean_fwi": 3.69,
+          "max_fwi": 3.91
         },
         "2026-12-28": {
-          "mean_fwi": 5.62,
-          "max_fwi": 6.06
+          "mean_fwi": 4.34,
+          "max_fwi": 4.42
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 5.1,
+          "max_fwi": 5.86
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -808,44 +808,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 0.43,
-          "max_fwi": 0.57
+          "mean_fwi": 0.44,
+          "max_fwi": 0.59
         },
         "2026-12-21": {
-          "mean_fwi": 0.84,
-          "max_fwi": 0.93
+          "mean_fwi": 0.89,
+          "max_fwi": 0.98
         },
         "2026-12-22": {
-          "mean_fwi": 3.13,
-          "max_fwi": 4.14
+          "mean_fwi": 3.26,
+          "max_fwi": 3.78
         },
         "2026-12-23": {
-          "mean_fwi": 5.04,
-          "max_fwi": 6.24
+          "mean_fwi": 5.0,
+          "max_fwi": 6.01
         },
         "2026-12-24": {
-          "mean_fwi": 7.15,
-          "max_fwi": 10.91
+          "mean_fwi": 6.03,
+          "max_fwi": 7.19
         },
         "2026-12-25": {
-          "mean_fwi": 7.19,
-          "max_fwi": 9.4
+          "mean_fwi": 7.85,
+          "max_fwi": 10.95
         },
         "2026-12-26": {
-          "mean_fwi": 6.15,
-          "max_fwi": 7.21
+          "mean_fwi": 7.34,
+          "max_fwi": 8.63
         },
         "2026-12-27": {
-          "mean_fwi": 6.56,
-          "max_fwi": 8.0
+          "mean_fwi": 7.15,
+          "max_fwi": 8.64
         },
         "2026-12-28": {
-          "mean_fwi": 8.28,
-          "max_fwi": 10.26
+          "mean_fwi": 7.9,
+          "max_fwi": 9.62
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 9.6,
+          "max_fwi": 10.74
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -894,8 +894,8 @@
           "max_fwi": -9999.0
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -9999.0,
+          "max_fwi": -9999.0
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -908,44 +908,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 0.6,
+          "mean_fwi": 0.62,
           "max_fwi": 0.67
         },
         "2026-12-21": {
-          "mean_fwi": 2.3,
-          "max_fwi": 2.81
+          "mean_fwi": 1.79,
+          "max_fwi": 2.4
         },
         "2026-12-22": {
-          "mean_fwi": 3.21,
-          "max_fwi": 3.65
+          "mean_fwi": 3.06,
+          "max_fwi": 3.4
         },
         "2026-12-23": {
-          "mean_fwi": 3.57,
-          "max_fwi": 3.83
+          "mean_fwi": 3.09,
+          "max_fwi": 3.26
         },
         "2026-12-24": {
-          "mean_fwi": 4.63,
-          "max_fwi": 4.94
+          "mean_fwi": 3.45,
+          "max_fwi": 3.67
         },
         "2026-12-25": {
-          "mean_fwi": 5.61,
-          "max_fwi": 6.01
+          "mean_fwi": 6.98,
+          "max_fwi": 7.65
         },
         "2026-12-26": {
-          "mean_fwi": 5.71,
-          "max_fwi": 6.26
+          "mean_fwi": 5.83,
+          "max_fwi": 6.21
         },
         "2026-12-27": {
-          "mean_fwi": 6.12,
-          "max_fwi": 6.96
+          "mean_fwi": 5.58,
+          "max_fwi": 5.84
         },
         "2026-12-28": {
-          "mean_fwi": 7.17,
-          "max_fwi": 8.1
+          "mean_fwi": 6.57,
+          "max_fwi": 8.08
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 6.9,
+          "max_fwi": 7.09
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -959,43 +959,43 @@
       "forecast": {
         "2026-12-20": {
           "mean_fwi": 0.71,
-          "max_fwi": 0.82
+          "max_fwi": 0.86
         },
         "2026-12-21": {
-          "mean_fwi": 0.92,
-          "max_fwi": 1.06
+          "mean_fwi": 1.02,
+          "max_fwi": 1.32
         },
         "2026-12-22": {
-          "mean_fwi": 3.4,
-          "max_fwi": 3.72
+          "mean_fwi": 3.48,
+          "max_fwi": 3.91
         },
         "2026-12-23": {
-          "mean_fwi": 4.85,
-          "max_fwi": 5.29
+          "mean_fwi": 4.87,
+          "max_fwi": 5.5
         },
         "2026-12-24": {
-          "mean_fwi": 6.04,
-          "max_fwi": 6.54
+          "mean_fwi": 6.11,
+          "max_fwi": 6.97
         },
         "2026-12-25": {
-          "mean_fwi": 5.46,
-          "max_fwi": 6.05
+          "mean_fwi": 6.84,
+          "max_fwi": 7.5
         },
         "2026-12-26": {
-          "mean_fwi": 6.45,
-          "max_fwi": 7.69
+          "mean_fwi": 5.95,
+          "max_fwi": 7.21
         },
         "2026-12-27": {
-          "mean_fwi": 6.49,
-          "max_fwi": 7.35
+          "mean_fwi": 5.38,
+          "max_fwi": 6.25
         },
         "2026-12-28": {
-          "mean_fwi": 6.98,
-          "max_fwi": 7.84
+          "mean_fwi": 4.94,
+          "max_fwi": 6.02
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 6.45,
+          "max_fwi": 7.65
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1008,44 +1008,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 2.51,
-          "max_fwi": 2.85
+          "mean_fwi": 2.39,
+          "max_fwi": 2.74
         },
         "2026-12-21": {
-          "mean_fwi": 2.75,
-          "max_fwi": 2.87
+          "mean_fwi": 2.91,
+          "max_fwi": 3.03
         },
         "2026-12-22": {
-          "mean_fwi": 5.1,
-          "max_fwi": 5.13
+          "mean_fwi": 4.74,
+          "max_fwi": 4.81
         },
         "2026-12-23": {
-          "mean_fwi": 5.65,
-          "max_fwi": 5.77
+          "mean_fwi": 4.88,
+          "max_fwi": 5.04
         },
         "2026-12-24": {
-          "mean_fwi": 9.5,
-          "max_fwi": 9.86
+          "mean_fwi": 6.91,
+          "max_fwi": 7.16
         },
         "2026-12-25": {
-          "mean_fwi": 7.16,
-          "max_fwi": 7.49
+          "mean_fwi": 9.19,
+          "max_fwi": 9.38
         },
         "2026-12-26": {
-          "mean_fwi": 5.69,
-          "max_fwi": 5.83
+          "mean_fwi": 5.45,
+          "max_fwi": 5.47
         },
         "2026-12-27": {
-          "mean_fwi": 5.67,
-          "max_fwi": 5.84
+          "mean_fwi": 4.8,
+          "max_fwi": 5.02
         },
         "2026-12-28": {
-          "mean_fwi": 5.51,
-          "max_fwi": 5.58
+          "mean_fwi": 4.89,
+          "max_fwi": 5.2
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 6.24,
+          "max_fwi": 6.41
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1058,44 +1058,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -2498.49,
-          "max_fwi": 2.11
+          "mean_fwi": -2498.35,
+          "max_fwi": 2.37
         },
         "2026-12-21": {
-          "mean_fwi": -2497.24,
-          "max_fwi": 3.86
+          "mean_fwi": -2497.28,
+          "max_fwi": 3.75
         },
         "2026-12-22": {
-          "mean_fwi": -2496.37,
-          "max_fwi": 4.71
+          "mean_fwi": -2496.43,
+          "max_fwi": 4.84
         },
         "2026-12-23": {
-          "mean_fwi": -2495.81,
-          "max_fwi": 5.73
+          "mean_fwi": -2495.99,
+          "max_fwi": 5.65
         },
         "2026-12-24": {
-          "mean_fwi": -2495.25,
-          "max_fwi": 6.62
+          "mean_fwi": -2496.07,
+          "max_fwi": 5.15
         },
         "2026-12-25": {
-          "mean_fwi": -2495.24,
-          "max_fwi": 6.48
+          "mean_fwi": -2494.98,
+          "max_fwi": 7.11
         },
         "2026-12-26": {
-          "mean_fwi": -2495.0,
+          "mean_fwi": -2495.06,
           "max_fwi": 7.27
         },
         "2026-12-27": {
-          "mean_fwi": -2494.9,
-          "max_fwi": 7.7
+          "mean_fwi": -2494.75,
+          "max_fwi": 7.16
         },
         "2026-12-28": {
-          "mean_fwi": -2492.67,
-          "max_fwi": 10.64
+          "mean_fwi": -2494.52,
+          "max_fwi": 7.72
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -2492.94,
+          "max_fwi": 10.44
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1108,44 +1108,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 2.88,
-          "max_fwi": 3.49
+          "mean_fwi": 2.86,
+          "max_fwi": 3.44
         },
         "2026-12-21": {
-          "mean_fwi": 3.04,
-          "max_fwi": 3.49
+          "mean_fwi": 2.7,
+          "max_fwi": 3.04
         },
         "2026-12-22": {
-          "mean_fwi": 6.36,
-          "max_fwi": 7.39
+          "mean_fwi": 5.89,
+          "max_fwi": 6.63
         },
         "2026-12-23": {
-          "mean_fwi": 7.6,
-          "max_fwi": 8.83
+          "mean_fwi": 7.42,
+          "max_fwi": 8.34
         },
         "2026-12-24": {
-          "mean_fwi": 10.11,
-          "max_fwi": 11.5
+          "mean_fwi": 8.78,
+          "max_fwi": 10.0
         },
         "2026-12-25": {
-          "mean_fwi": 9.78,
-          "max_fwi": 11.09
+          "mean_fwi": 9.96,
+          "max_fwi": 11.24
         },
         "2026-12-26": {
-          "mean_fwi": 14.03,
-          "max_fwi": 14.85
+          "mean_fwi": 10.75,
+          "max_fwi": 11.42
         },
         "2026-12-27": {
-          "mean_fwi": 12.78,
-          "max_fwi": 14.27
+          "mean_fwi": 11.12,
+          "max_fwi": 11.33
         },
         "2026-12-28": {
-          "mean_fwi": 20.53,
-          "max_fwi": 21.61
+          "mean_fwi": 16.37,
+          "max_fwi": 16.57
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 20.77,
+          "max_fwi": 20.97
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1158,44 +1158,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -2498.45,
-          "max_fwi": 2.36
+          "mean_fwi": -2498.31,
+          "max_fwi": 2.53
         },
         "2026-12-21": {
-          "mean_fwi": -2497.32,
-          "max_fwi": 4.07
+          "mean_fwi": -2497.14,
+          "max_fwi": 4.27
         },
         "2026-12-22": {
-          "mean_fwi": -2495.5,
-          "max_fwi": 6.52
+          "mean_fwi": -2495.83,
+          "max_fwi": 6.11
         },
         "2026-12-23": {
-          "mean_fwi": -2494.34,
-          "max_fwi": 7.89
+          "mean_fwi": -2495.21,
+          "max_fwi": 6.74
         },
         "2026-12-24": {
-          "mean_fwi": -2492.81,
-          "max_fwi": 9.93
+          "mean_fwi": -2493.67,
+          "max_fwi": 9.11
         },
         "2026-12-25": {
-          "mean_fwi": -2495.61,
-          "max_fwi": 5.76
+          "mean_fwi": -2493.88,
+          "max_fwi": 8.08
         },
         "2026-12-26": {
-          "mean_fwi": -2495.5,
-          "max_fwi": 5.9
+          "mean_fwi": -2494.67,
+          "max_fwi": 7.69
         },
         "2026-12-27": {
-          "mean_fwi": -2495.75,
-          "max_fwi": 5.72
+          "mean_fwi": -2495.39,
+          "max_fwi": 6.2
         },
         "2026-12-28": {
-          "mean_fwi": -2495.51,
-          "max_fwi": 6.24
+          "mean_fwi": -2496.23,
+          "max_fwi": 4.92
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -2495.41,
+          "max_fwi": 6.1
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1208,44 +1208,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 0.3,
+          "mean_fwi": 0.31,
           "max_fwi": 0.61
         },
         "2026-12-21": {
-          "mean_fwi": 0.65,
-          "max_fwi": 0.92
+          "mean_fwi": 0.66,
+          "max_fwi": 0.96
         },
         "2026-12-22": {
-          "mean_fwi": 1.69,
-          "max_fwi": 4.0
+          "mean_fwi": 1.8,
+          "max_fwi": 4.05
         },
         "2026-12-23": {
-          "mean_fwi": 3.52,
-          "max_fwi": 5.69
+          "mean_fwi": 3.5,
+          "max_fwi": 4.94
         },
         "2026-12-24": {
-          "mean_fwi": 5.25,
-          "max_fwi": 7.59
+          "mean_fwi": 4.29,
+          "max_fwi": 6.32
         },
         "2026-12-25": {
-          "mean_fwi": 5.17,
-          "max_fwi": 6.04
+          "mean_fwi": 5.21,
+          "max_fwi": 7.43
         },
         "2026-12-26": {
-          "mean_fwi": 7.03,
-          "max_fwi": 8.39
+          "mean_fwi": 6.27,
+          "max_fwi": 7.66
         },
         "2026-12-27": {
-          "mean_fwi": 7.89,
-          "max_fwi": 9.66
+          "mean_fwi": 6.52,
+          "max_fwi": 7.94
         },
         "2026-12-28": {
-          "mean_fwi": 8.64,
-          "max_fwi": 9.82
+          "mean_fwi": 7.24,
+          "max_fwi": 7.98
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 9.12,
+          "max_fwi": 10.44
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1258,44 +1258,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 2.45,
-          "max_fwi": 2.98
+          "mean_fwi": 2.41,
+          "max_fwi": 2.92
         },
         "2026-12-21": {
-          "mean_fwi": 4.11,
-          "max_fwi": 4.97
+          "mean_fwi": 4.26,
+          "max_fwi": 5.13
         },
         "2026-12-22": {
-          "mean_fwi": 6.89,
-          "max_fwi": 7.97
+          "mean_fwi": 6.52,
+          "max_fwi": 7.61
         },
         "2026-12-23": {
-          "mean_fwi": 8.2,
-          "max_fwi": 9.41
+          "mean_fwi": 7.53,
+          "max_fwi": 8.36
         },
         "2026-12-24": {
-          "mean_fwi": 11.66,
-          "max_fwi": 13.0
+          "mean_fwi": 8.69,
+          "max_fwi": 9.73
         },
         "2026-12-25": {
-          "mean_fwi": 9.43,
-          "max_fwi": 10.39
+          "mean_fwi": 11.65,
+          "max_fwi": 12.84
         },
         "2026-12-26": {
-          "mean_fwi": 8.0,
-          "max_fwi": 8.7
+          "mean_fwi": 9.4,
+          "max_fwi": 10.23
         },
         "2026-12-27": {
-          "mean_fwi": 7.88,
-          "max_fwi": 8.41
+          "mean_fwi": 7.94,
+          "max_fwi": 8.83
         },
         "2026-12-28": {
-          "mean_fwi": 7.84,
-          "max_fwi": 8.72
+          "mean_fwi": 7.41,
+          "max_fwi": 8.54
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 7.77,
+          "max_fwi": 9.31
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1308,44 +1308,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 2.95,
-          "max_fwi": 5.0
+          "mean_fwi": 2.83,
+          "max_fwi": 4.71
         },
         "2026-12-21": {
-          "mean_fwi": 3.87,
-          "max_fwi": 5.84
+          "mean_fwi": 4.15,
+          "max_fwi": 6.35
         },
         "2026-12-22": {
-          "mean_fwi": 7.41,
-          "max_fwi": 10.49
+          "mean_fwi": 7.94,
+          "max_fwi": 11.65
         },
         "2026-12-23": {
-          "mean_fwi": 9.09,
-          "max_fwi": 11.54
+          "mean_fwi": 9.56,
+          "max_fwi": 12.23
         },
         "2026-12-24": {
-          "mean_fwi": 13.38,
-          "max_fwi": 19.31
+          "mean_fwi": 12.2,
+          "max_fwi": 17.61
         },
         "2026-12-25": {
-          "mean_fwi": 10.88,
-          "max_fwi": 17.21
+          "mean_fwi": 15.83,
+          "max_fwi": 21.82
         },
         "2026-12-26": {
-          "mean_fwi": 8.64,
-          "max_fwi": 10.72
+          "mean_fwi": 12.98,
+          "max_fwi": 18.01
         },
         "2026-12-27": {
-          "mean_fwi": 9.61,
-          "max_fwi": 11.28
+          "mean_fwi": 9.53,
+          "max_fwi": 12.11
         },
         "2026-12-28": {
-          "mean_fwi": 10.97,
-          "max_fwi": 12.47
+          "mean_fwi": 10.82,
+          "max_fwi": 13.24
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 11.32,
+          "max_fwi": 13.94
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1358,44 +1358,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -7498.04,
-          "max_fwi": 4.84
+          "mean_fwi": -7497.77,
+          "max_fwi": 5.91
         },
         "2026-12-21": {
-          "mean_fwi": -7497.42,
-          "max_fwi": 7.34
+          "mean_fwi": -7497.09,
+          "max_fwi": 8.65
         },
         "2026-12-22": {
-          "mean_fwi": -7496.25,
-          "max_fwi": 11.98
+          "mean_fwi": -7496.05,
+          "max_fwi": 12.81
         },
         "2026-12-23": {
-          "mean_fwi": -7495.64,
-          "max_fwi": 14.42
+          "mean_fwi": -7495.48,
+          "max_fwi": 15.08
         },
         "2026-12-24": {
-          "mean_fwi": -7495.15,
-          "max_fwi": 16.4
+          "mean_fwi": -7494.76,
+          "max_fwi": 17.95
         },
         "2026-12-25": {
-          "mean_fwi": -7495.67,
-          "max_fwi": 14.33
+          "mean_fwi": -7494.48,
+          "max_fwi": 19.07
         },
         "2026-12-26": {
-          "mean_fwi": -7495.93,
-          "max_fwi": 13.27
+          "mean_fwi": -7495.3,
+          "max_fwi": 15.79
         },
         "2026-12-27": {
-          "mean_fwi": -7496.17,
-          "max_fwi": 12.33
+          "mean_fwi": -7495.75,
+          "max_fwi": 14.01
         },
         "2026-12-28": {
-          "mean_fwi": -7496.3,
-          "max_fwi": 11.8
+          "mean_fwi": -7495.85,
+          "max_fwi": 13.61
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -7496.02,
+          "max_fwi": 12.94
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1408,44 +1408,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -4996.02,
-          "max_fwi": 9.11
+          "mean_fwi": -4995.59,
+          "max_fwi": 10.31
         },
         "2026-12-21": {
-          "mean_fwi": -4995.6,
-          "max_fwi": 8.97
+          "mean_fwi": -4994.41,
+          "max_fwi": 11.53
         },
         "2026-12-22": {
-          "mean_fwi": -4994.44,
-          "max_fwi": 10.69
+          "mean_fwi": -4993.3,
+          "max_fwi": 13.09
         },
         "2026-12-23": {
-          "mean_fwi": -4993.08,
-          "max_fwi": 13.07
+          "mean_fwi": -4992.46,
+          "max_fwi": 15.13
         },
         "2026-12-24": {
-          "mean_fwi": -4990.66,
-          "max_fwi": 19.06
+          "mean_fwi": -4991.32,
+          "max_fwi": 17.87
         },
         "2026-12-25": {
-          "mean_fwi": -4990.26,
-          "max_fwi": 19.5
+          "mean_fwi": -4987.82,
+          "max_fwi": 24.34
         },
         "2026-12-26": {
-          "mean_fwi": -4991.69,
-          "max_fwi": 16.74
+          "mean_fwi": -4989.27,
+          "max_fwi": 22.0
         },
         "2026-12-27": {
-          "mean_fwi": -4992.12,
-          "max_fwi": 16.04
+          "mean_fwi": -4990.46,
+          "max_fwi": 19.21
         },
         "2026-12-28": {
-          "mean_fwi": -4992.64,
-          "max_fwi": 14.6
+          "mean_fwi": -4991.34,
+          "max_fwi": 17.98
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -4990.01,
+          "max_fwi": 19.18
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1458,44 +1458,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 2.22,
-          "max_fwi": 2.43
+          "mean_fwi": 2.19,
+          "max_fwi": 2.37
         },
         "2026-12-21": {
-          "mean_fwi": 3.08,
-          "max_fwi": 3.52
+          "mean_fwi": 3.11,
+          "max_fwi": 3.69
         },
         "2026-12-22": {
-          "mean_fwi": 5.64,
-          "max_fwi": 6.84
+          "mean_fwi": 5.38,
+          "max_fwi": 6.08
         },
         "2026-12-23": {
-          "mean_fwi": 7.25,
-          "max_fwi": 8.24
+          "mean_fwi": 6.29,
+          "max_fwi": 6.88
         },
         "2026-12-24": {
-          "mean_fwi": 10.43,
-          "max_fwi": 12.04
+          "mean_fwi": 8.38,
+          "max_fwi": 9.25
         },
         "2026-12-25": {
-          "mean_fwi": 8.03,
-          "max_fwi": 8.85
+          "mean_fwi": 8.77,
+          "max_fwi": 8.96
         },
         "2026-12-26": {
-          "mean_fwi": 8.48,
-          "max_fwi": 8.84
+          "mean_fwi": 8.29,
+          "max_fwi": 8.93
         },
         "2026-12-27": {
-          "mean_fwi": 8.82,
-          "max_fwi": 9.24
+          "mean_fwi": 7.91,
+          "max_fwi": 8.53
         },
         "2026-12-28": {
-          "mean_fwi": 10.39,
-          "max_fwi": 11.14
+          "mean_fwi": 8.03,
+          "max_fwi": 8.96
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 10.87,
+          "max_fwi": 11.44
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1508,44 +1508,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -2497.5,
-          "max_fwi": 4.73
+          "mean_fwi": -2497.34,
+          "max_fwi": 4.72
         },
         "2026-12-21": {
-          "mean_fwi": -2496.12,
-          "max_fwi": 5.95
+          "mean_fwi": -2496.0,
+          "max_fwi": 5.59
         },
         "2026-12-22": {
-          "mean_fwi": -2495.59,
-          "max_fwi": 6.45
+          "mean_fwi": -2495.55,
+          "max_fwi": 5.88
         },
         "2026-12-23": {
-          "mean_fwi": -2495.45,
-          "max_fwi": 6.64
+          "mean_fwi": -2495.35,
+          "max_fwi": 6.36
         },
         "2026-12-24": {
-          "mean_fwi": -2493.63,
-          "max_fwi": 10.48
+          "mean_fwi": -2495.12,
+          "max_fwi": 6.5
         },
         "2026-12-25": {
-          "mean_fwi": -2492.35,
-          "max_fwi": 13.74
+          "mean_fwi": -2492.45,
+          "max_fwi": 12.93
         },
         "2026-12-26": {
-          "mean_fwi": -2493.4,
-          "max_fwi": 10.49
+          "mean_fwi": -2492.93,
+          "max_fwi": 11.05
         },
         "2026-12-27": {
-          "mean_fwi": -2493.14,
-          "max_fwi": 11.01
+          "mean_fwi": -2493.75,
+          "max_fwi": 9.65
         },
         "2026-12-28": {
-          "mean_fwi": -2492.57,
-          "max_fwi": 12.12
+          "mean_fwi": -2493.5,
+          "max_fwi": 10.44
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -2493.78,
+          "max_fwi": 10.86
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1562,40 +1562,40 @@
           "max_fwi": 0.02
         },
         "2026-12-21": {
-          "mean_fwi": 0.19,
-          "max_fwi": 0.27
+          "mean_fwi": 0.18,
+          "max_fwi": 0.25
         },
         "2026-12-22": {
-          "mean_fwi": 0.49,
-          "max_fwi": 0.58
+          "mean_fwi": 0.43,
+          "max_fwi": 0.53
         },
         "2026-12-23": {
-          "mean_fwi": 0.65,
-          "max_fwi": 0.78
+          "mean_fwi": 0.64,
+          "max_fwi": 0.79
         },
         "2026-12-24": {
-          "mean_fwi": 1.09,
-          "max_fwi": 1.82
+          "mean_fwi": 1.01,
+          "max_fwi": 1.61
         },
         "2026-12-25": {
-          "mean_fwi": 1.2,
-          "max_fwi": 1.85
+          "mean_fwi": 1.27,
+          "max_fwi": 2.09
         },
         "2026-12-26": {
-          "mean_fwi": 3.91,
-          "max_fwi": 5.38
+          "mean_fwi": 4.0,
+          "max_fwi": 6.19
         },
         "2026-12-27": {
-          "mean_fwi": 5.8,
-          "max_fwi": 6.79
+          "mean_fwi": 6.39,
+          "max_fwi": 7.47
         },
         "2026-12-28": {
-          "mean_fwi": 9.42,
-          "max_fwi": 10.74
+          "mean_fwi": 8.01,
+          "max_fwi": 9.04
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 9.02,
+          "max_fwi": 9.78
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1608,44 +1608,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": -2497.82,
-          "max_fwi": 3.33
+          "mean_fwi": -2497.75,
+          "max_fwi": 3.12
         },
         "2026-12-21": {
-          "mean_fwi": -2496.47,
-          "max_fwi": 4.91
+          "mean_fwi": -2496.17,
+          "max_fwi": 5.47
         },
         "2026-12-22": {
-          "mean_fwi": -2495.39,
-          "max_fwi": 6.5
+          "mean_fwi": -2495.17,
+          "max_fwi": 6.79
         },
         "2026-12-23": {
-          "mean_fwi": -2494.52,
-          "max_fwi": 7.9
+          "mean_fwi": -2494.63,
+          "max_fwi": 7.47
         },
         "2026-12-24": {
-          "mean_fwi": -2493.26,
-          "max_fwi": 10.13
+          "mean_fwi": -2493.88,
+          "max_fwi": 8.67
         },
         "2026-12-25": {
-          "mean_fwi": -2493.28,
-          "max_fwi": 10.02
+          "mean_fwi": -2492.49,
+          "max_fwi": 11.45
         },
         "2026-12-26": {
-          "mean_fwi": -2493.12,
-          "max_fwi": 10.7
+          "mean_fwi": -2491.81,
+          "max_fwi": 11.98
         },
         "2026-12-27": {
-          "mean_fwi": -2492.57,
-          "max_fwi": 11.01
+          "mean_fwi": -2493.13,
+          "max_fwi": 9.82
         },
         "2026-12-28": {
-          "mean_fwi": -2493.13,
-          "max_fwi": 10.2
+          "mean_fwi": -2494.26,
+          "max_fwi": 8.4
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -2493.43,
+          "max_fwi": 9.15
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1658,44 +1658,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 3.73,
-          "max_fwi": 3.93
+          "mean_fwi": 4.02,
+          "max_fwi": 4.28
         },
         "2026-12-21": {
-          "mean_fwi": 5.67,
-          "max_fwi": 6.08
+          "mean_fwi": 5.95,
+          "max_fwi": 6.36
         },
         "2026-12-22": {
-          "mean_fwi": 7.8,
-          "max_fwi": 8.25
+          "mean_fwi": 7.88,
+          "max_fwi": 8.31
         },
         "2026-12-23": {
-          "mean_fwi": 9.24,
-          "max_fwi": 9.78
+          "mean_fwi": 8.28,
+          "max_fwi": 8.82
         },
         "2026-12-24": {
-          "mean_fwi": 9.82,
-          "max_fwi": 9.99
+          "mean_fwi": 9.76,
+          "max_fwi": 10.19
         },
         "2026-12-25": {
-          "mean_fwi": 8.23,
-          "max_fwi": 8.53
+          "mean_fwi": 9.43,
+          "max_fwi": 9.62
         },
         "2026-12-26": {
-          "mean_fwi": 7.47,
-          "max_fwi": 7.66
+          "mean_fwi": 8.94,
+          "max_fwi": 9.27
         },
         "2026-12-27": {
-          "mean_fwi": 8.01,
-          "max_fwi": 8.15
+          "mean_fwi": 7.64,
+          "max_fwi": 7.85
         },
         "2026-12-28": {
-          "mean_fwi": 7.41,
-          "max_fwi": 7.43
+          "mean_fwi": 7.02,
+          "max_fwi": 7.07
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 8.28,
+          "max_fwi": 8.43
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1708,44 +1708,44 @@
       "type": "hunting",
       "forecast": {
         "2026-12-20": {
-          "mean_fwi": 0.99,
-          "max_fwi": 1.7
+          "mean_fwi": 0.95,
+          "max_fwi": 1.64
         },
         "2026-12-21": {
           "mean_fwi": 1.88,
-          "max_fwi": 2.53
+          "max_fwi": 2.68
         },
         "2026-12-22": {
-          "mean_fwi": 3.87,
-          "max_fwi": 4.82
+          "mean_fwi": 3.95,
+          "max_fwi": 5.01
         },
         "2026-12-23": {
-          "mean_fwi": 5.61,
-          "max_fwi": 6.74
+          "mean_fwi": 5.36,
+          "max_fwi": 6.41
         },
         "2026-12-24": {
-          "mean_fwi": 6.04,
-          "max_fwi": 8.7
+          "mean_fwi": 6.23,
+          "max_fwi": 7.3
         },
         "2026-12-25": {
-          "mean_fwi": 6.63,
-          "max_fwi": 9.73
+          "mean_fwi": 6.67,
+          "max_fwi": 8.8
         },
         "2026-12-26": {
-          "mean_fwi": 8.33,
-          "max_fwi": 9.0
+          "mean_fwi": 7.55,
+          "max_fwi": 9.11
         },
         "2026-12-27": {
-          "mean_fwi": 9.29,
-          "max_fwi": 10.03
+          "mean_fwi": 7.19,
+          "max_fwi": 8.43
         },
         "2026-12-28": {
-          "mean_fwi": 9.85,
-          "max_fwi": 11.49
+          "mean_fwi": 7.76,
+          "max_fwi": 9.44
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": 10.12,
+          "max_fwi": 12.86
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
@@ -1759,43 +1759,43 @@
       "forecast": {
         "2026-12-20": {
           "mean_fwi": -7499.24,
-          "max_fwi": 0.03
+          "max_fwi": 0.04
         },
         "2026-12-21": {
-          "mean_fwi": -7499.15,
-          "max_fwi": 0.39
+          "mean_fwi": -7499.1,
+          "max_fwi": 0.59
         },
         "2026-12-22": {
-          "mean_fwi": -7499.05,
-          "max_fwi": 0.82
+          "mean_fwi": -7499.02,
+          "max_fwi": 0.91
         },
         "2026-12-23": {
-          "mean_fwi": -7498.89,
-          "max_fwi": 1.43
+          "mean_fwi": -7498.85,
+          "max_fwi": 1.61
         },
         "2026-12-24": {
-          "mean_fwi": -7498.14,
+          "mean_fwi": -7498.15,
           "max_fwi": 4.42
         },
         "2026-12-25": {
-          "mean_fwi": -7498.19,
-          "max_fwi": 4.25
+          "mean_fwi": -7498.02,
+          "max_fwi": 4.92
         },
         "2026-12-26": {
-          "mean_fwi": -7497.76,
-          "max_fwi": 5.98
+          "mean_fwi": -7497.62,
+          "max_fwi": 6.51
         },
         "2026-12-27": {
-          "mean_fwi": -7497.41,
-          "max_fwi": 7.36
+          "mean_fwi": -7497.59,
+          "max_fwi": 6.63
         },
         "2026-12-28": {
-          "mean_fwi": -7496.56,
-          "max_fwi": 10.77
+          "mean_fwi": -7497.37,
+          "max_fwi": 7.53
         },
         "2026-12-29": {
-          "mean_fwi": 12.0,
-          "max_fwi": 15.0
+          "mean_fwi": -7496.74,
+          "max_fwi": 10.04
         },
         "2026-12-30": {
           "mean_fwi": 12.0,
